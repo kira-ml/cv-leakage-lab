@@ -4,7 +4,8 @@
 **Repository:** https://github.com/kira-ml/cv-leakage-lab
 **Artifacts:** `summary/one_pager.pdf` (612 × 936 pt, one page),
 `results/summary/*.json`, `notebook/protocol_benchmark.ipynb`.
-**Status:** local release candidate; GitHub push pending authentication.
+**Status:** published at https://github.com/kira-ml/cv-leakage-lab
+(tag `v0.1.0`); this report documents that validated commit.
 
 ## 1. Claim audit
 

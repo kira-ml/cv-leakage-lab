@@ -7,9 +7,8 @@
   check; the claims are bounded accordingly.
 - **Data:** synthetic generator (no external data); 30 currently listed US ETFs
   from Yahoo Finance for the external check. Survivor-selected; disclosed.
-- **Status:** corrected rerun and release-candidate validation documented
-  (2026-12-02); see `docs/05_validation_report.md`. The GitHub release is the
-  validated commit.
+- **Status:** published at https://github.com/kira-ml/cv-leakage-lab
+  (tag `v0.1.0`); see `docs/05_validation_report.md`.
 
 ## What this measures
 
