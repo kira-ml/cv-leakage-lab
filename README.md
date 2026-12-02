@@ -102,7 +102,7 @@ estimate; the technical note reports the full caveat.
 
 | Claim | Evidence | Tier |
 |---|---|---|
-| Naive k-fold can select a bottom-quartile model when nuisance features are persistent | 30/30 paths in `h20_high` and `h5_high`; 0/30 in the fast-nuisance controls; removing the leak-prone candidate still selects the second-worst model 30/30 | Observed, synthetic |
+| Naive k-fold can select a bottom-quartile model when nuisance features are persistent | 30/30 paths in `h20_high` and `h5_high`; 0/30 in the fast-nuisance controls; removing the leak-prone candidate still selects the second-worst model 30/30 at a fixed 25% width (2/7) | Observed, synthetic |
 | Optimism and rank reversal are distinct failures | Naive selected-model bias +0.218 IC and τ −0.50 at `h20_high`; honest protocols +0.004–0.006 IC and τ +0.64–0.65 | Observed, synthetic |
 | The channel is temporal label overlap × persistence × capacity | Whole-day ablation 30/30; fast control 0/30; naive CV gap +0.088 → +0.229 as GBM capacity rises (depth and leaf size vary together) | Observed / derived, synthetic |
 | The naive CV score is entirely leakage on the stress path | Zero-signal null mean 0.220 (p95 0.233) vs 0.218 in the synthetic signal case, for the same leak-prone model | Observed, synthetic |

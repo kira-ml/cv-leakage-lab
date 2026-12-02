@@ -112,7 +112,7 @@ uses, and separate geometry from sizing.
 | GitHub Actions | `.github/workflows/tests.yml` | success on code commits `9d414a9`, `840106b`, `a60179d`, `c67c678`; verifies results on every push |
 | Clean GitHub clone | `git clone …`; `verify_results.py`; `pytest` | 0 failures; 29 passed |
 | Source-hash line endings | CRLF-normalized hash; `.gitattributes` LF | Windows worktree and clean LF clone match |
-| Truth bootstrap | `main_summary.json` `bottom_quartile_rate_truth` | 100% [100,100] naive; 0% [0,0] honest |
+| Truth-draw stability | `main_summary.json` `bottom_quartile_rate_truth` | 100% naive; 0% honest; not a joint CI |
 | Threshold sensitivity | `main_summary.json` `bottom_half_rate`; `tables/main.md` | h20 honest 3.3–10.0%; naive 100% |
 | Integrity checks | `python scripts/verify_results.py` | 0 failures |
 | One-pager audit | `python scripts/audit_one_pager.py` | 0 failures |
@@ -153,7 +153,7 @@ This is recorded rather than hidden.
 - The synthetic DGP is a stress test, not a calibrated market simulator.
 - The 100% BQR is one leak-prone candidate's selection frequency, not a
   zoo-wide failure rate; without it, the naive split still selects the
-  second-worst model 30/30.
+  second-worst model 30/30 at a fixed 25% width (2/7).
 - The real ETF universe is survivor-selected and the holdout is one path. The
   holdout was evaluated in the pre-fix and corrected runs; it is a reused
   external check, not a pristine confirmatory test.

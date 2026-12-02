@@ -13,8 +13,8 @@ label is retained).
 A controlled stress test of how validation geometry decides which financial ML
 model reaches production — measured against independent truth.
 
-**A validation protocol can have modest average bias and still select the worst
-candidate.** Financial labels are `h`-day forward returns: at `h = 20`, adjacent
+**A validation protocol can have modest average bias and still select a
+bottom-quartile candidate.** Financial labels are `h`-day forward returns: at `h = 20`, adjacent
 labels share 19 of 20 return days. A shuffled `k`-fold trains on most of the
 test label. The distinctive failure is not score inflation alone; it is **rank
 reversal**.

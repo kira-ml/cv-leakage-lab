@@ -134,6 +134,7 @@ def main() -> None:
         "Real ranking differs",
         "not a zoo-wide rate",
         "BQR is a tail metric",
+        "bottom-quartile candidate",
     ):
         check(f"text contains {required!r}", required in text)
 
