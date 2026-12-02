@@ -4,9 +4,9 @@
 **Repository:** https://github.com/kira-ml/cv-leakage-lab (private during review)
 **Artifacts:** `summary/one_pager.pdf` (612 × 936 pt, one page),
 `results/summary/*.json`, `notebook/protocol_benchmark.ipynb`.
-**Status:** private review copy; publication postponed pending this
-decision-reliability audit. No release tag is present; a fresh tag will be
-created only after the owner approves a public release.
+**Status:** GO for public presentation as a controlled stress test and
+diagnostic harness. The repository remains private until the owner makes the
+release switch; no release tag is present.
 
 ## 1. Claim audit
 
@@ -170,9 +170,9 @@ This is recorded rather than hidden.
 
 ## 5. Release decision
 
-**Provisional PASS for a private decision-reliability review; publication
-remains postponed pending the independent red-team and verifier reports.** The
-one-pager, technical note, positioning note, README, and notebook are consistent
-with the committed results. The repository is private. A public release requires
-a fresh tag after this audit and the owner's explicit decision; no claim of
-real-data population reproducibility is made.
+**GO for public presentation as a controlled stress test and diagnostic
+harness.** The one-pager, technical note, positioning note, README, and notebook
+are consistent with the committed results. The project is not a reliability
+benchmark or a new validation method. The repository remains private until the
+owner makes the release switch; before posting, make it public and create a
+fresh tag. No research changes are required.

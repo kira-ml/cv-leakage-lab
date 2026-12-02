@@ -13,9 +13,9 @@
   check; the claims are bounded accordingly.
 - **Data:** synthetic generator (no external data); 30 currently listed US ETFs
   from Yahoo Finance for the external check. Survivor-selected; disclosed.
-- **Status:** private review copy; publication is postponed pending the
-  decision-reliability audit. See `docs/05_validation_report.md` and
-  `docs/06_decision_reliability.md`.
+- **Status:** GO for public presentation as a controlled stress test and
+  diagnostic harness. The repository remains private until the owner makes the
+  release switch; describe it as a stress test, not a benchmark or a new method.
 
 ## Research focus: Decision Reliability for Financial ML
 
