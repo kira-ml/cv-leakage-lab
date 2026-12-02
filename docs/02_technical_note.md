@@ -1,6 +1,6 @@
-# How much does your cross-validation lie?
+# Decision Reliability for Financial ML
 
-### Leakage, optimism, and rank reversal in financial model selection
+### Overlapping labels, inverted rankings: a controlled benchmark of validation-protocol reliability
 
 **Working paper · mini project · 2026-12-01**
 **Ken Ira Lacson Talingting**
@@ -20,15 +20,16 @@ and CPCV. The four regimes are built on the same 30 selection and 60 truth
 seeds; the truth is the mean holdout IC over the 60 truth paths, disjoint from
 selection. In the persistent-nuisance stress case,
 naive k-fold selected the leak-prone `gbm_deep_slow` in **100% of paths**
-(Wilson 95% CI 88.6–100%), and that model is truly bottom-quartile; purged
-k-fold and CPCV never selected a bottom-quartile model (**0%**; 0–11.4%). The
+(Wilson 95% CI 88.6–100%), and that model is bottom-quartile against
+independent truth; purged k-fold and CPCV never selected a bottom-quartile
+model (**0%**; 0–11.4%). The
 effect disappears when the nuisance features are fast, is reproduced by
 shuffling whole days without purging, and increases monotonically with model
 capacity. A 30-ETF external check is reported with a block-bootstrapped
-holdout. The result is a mechanism demonstration and a **geometry-first
-validation rule**: contiguous test blocks are the first-order control, while
-the purge/embargo grid is flat once blocks are contiguous. It is not a
-universal failure rate.
+holdout. The result is a decision-level benchmark: contiguous test blocks are
+the first-order control; once blocks are contiguous, the purge/embargo grid is
+flat and the exact `h`-sized sizing rule is not identified. It is not a
+universal failure rate, a new splitter, or a P&L estimate.
 
 ---
 
@@ -71,6 +72,42 @@ The primary estimand is the bottom-quartile selection rate (BQR). It is
 deliberately not "did the protocol pick the single best model": picking the
 second-best model is not a decision failure, while picking a bottom-quartile
 model is.
+
+### 1.1 What this note does and does not contribute
+
+The leakage mechanism is established: overlapping labels create dependence, and
+purging, embargo, and CPCV are the standard responses (López de Prado 2018;
+Kaufman et al. 2012; Kapoor & Narayanan 2023). This note does **not** propose a
+new splitter or a new leakage mechanism.
+
+It contributes a decision-level benchmark:
+
+1. **BQR** as the selection estimand, with Wilson intervals and a
+   truth-bootstrap check.
+2. A controlled design with independent truth, so score optimism and selection
+   error are measured separately.
+3. A **negative sizing result**: once blocks are contiguous, BQR is flat and
+   the `h`-sized purge/embargo rule is not identified.
+4. Evidence that zero-signal **null calibration detects absolute inflation, not
+   rank reversal**.
+5. A real single-sample check with `h = 5` / `h = 20` asymmetry.
+6. A reproducible harness: seeds, splitters, null calibration, ETF panel, 29
+   tests, and clean-clone CI.
+
+The intended reader is a model-risk reviewer or validation lead deciding
+whether a protocol is reliable enough to select a model. The note is not a
+claim that purged CV is new, that the synthetic failure rate is a market base
+rate, or that IC is P&L.
+
+**Related work.** López de Prado (2018, *Advances in Financial Machine
+Learning*, ch. 7) develops purging, embargo, and combinatorial purged CV.
+Kaufman et al. (2012, *ACM TKDD* 6(4)) formalize leakage in data mining.
+Kapoor & Narayanan (2023, *Patterns* 4(9)) document leakage-driven
+reproducibility failures across fields. Bailey & López de Prado (2014,
+*Journal of Portfolio Management* 40(5)) quantify selection bias under
+multiple trials. Blocked and time-series CV are established in Roberts et al.
+(2017, *Ecography* 40(8)) and Bergmeir et al. (2018, *Computational Statistics
+& Data Analysis* 120).
 
 ## 2. Design
 
@@ -294,6 +331,18 @@ top of the truth ranking is closer and the protocols occasionally select rank
 5–6. They never select rank 7–8. The fast-nuisance control is 0/30 for every
 protocol; the naive rank agreement rises to +0.71.
 
+The truth-bootstrap BQR (2,000 draws over the 60 truth paths) is **100%
+[100, 100]** for naive and **0% [0, 0]** for each honest protocol. The result is
+not an artifact of finite truth draws.
+
+BQR is a **tail metric**. At `h = 20` the honest protocols' bottom-half
+selection rates are 3.3% (walk-forward), 6.7% (purged k-fold), and 10.0%
+(CPCV); their bottom-quartile rates are all zero. Zero BQR therefore does not
+certify that every honest selection is top-half. This is why the note reports
+the selected-rank histogram and rank stability alongside BQR. At 30 paths these
+rates are imprecise; `results/summary/tables/main.md` reports the Wilson
+intervals (roughly 1–26% for the non-zero bottom-half rates).
+
 The truth ranking at `h = 20` is: `ridge_fast_a1` 0.0317 (rank 1), the three
 all-feature ridges 0.0253–0.0254 (ranks 2–4), `gbm_shallow_all` 0.0140,
 `gbm_deep_all` 0.0094, `ridge_slow_a1e4` 0.0021, `gbm_deep_slow` 0.0002. The
@@ -379,10 +428,12 @@ honest one.
 This is the practical detection rule for **absolute** inflation: a CV score
 that is not above the protocol's zero-signal floor is not evidence of
 prediction. The floor is protocol-specific; it must be measured, not assumed.
-It is not a rank-reversal detector. The leaky model's h20 score (0.218) is at
-the null mean and below the null p95 (0.233), so the floor alone would not
-prevent it from winning the eight-model selection; the BQR and rank-stability
-checks are what expose the decision failure.
+With ten null paths, the p95 is an order statistic close to the sample maximum;
+treat it as a **descriptive floor**, not a precise 95% quantile. It is not a
+rank-reversal detector. The leaky model's h20 score (0.218) is at the null mean
+and below the null p95 (0.233), so the floor alone would not prevent it from
+winning the eight-model selection; the BQR and rank-stability checks are what
+expose the decision failure.
 
 **Injected leaks.** The full-sample scaler is **exactly benign**: because the
 features are already cross-sectionally standardized, the global affine
@@ -430,11 +481,11 @@ at `h = 20`, while the synthetic best `ridge_fast_a1` is rank 8 at `h = 20`
 (block-bootstrap P(bottom quartile) = 0.58). The real track supports the
 **protocol-level** reversal at `h = 5`, not the synthetic **model ranking**.
 
-The real check therefore **supports the mechanism at `h = 5` and is mixed at
-`h = 20`**. It is a single survivor-selected sample; the `h = 5` absolute IC is
-close to its null floor, and the top model is not stable. It is not a
-population estimate. The synthetic design, with an independent ground truth,
-carries the quantitative ranking result.
+The real check is therefore **consistent with the mechanism at `h = 5` and
+mixed at `h = 20`**. It is a single survivor-selected sample; the `h = 5`
+absolute IC is close to its null floor, and the top model is not stable. It is
+not a population estimate. The synthetic design, with an independent ground
+truth, carries the quantitative ranking result.
 
 ### 3.8 What the evidence supports
 
@@ -457,18 +508,19 @@ selects no bottom-quartile model even at `purge = 0`; row and day shuffling
 select the worst model on every path. Purging the label window and embargoing
 the boundary reduce the residual level bias (0.0048 → 0.0009 at `purge = h`)
 but do not change the decision once the geometry is fixed. The pre-registered
-BQR sizing rule is therefore not supported; the report gives the geometry-first
-rule instead.
+BQR sizing rule is therefore not supported; the report treats geometry as the
+first-order control and the sizing rule as unidentified.
 
 **The zero-signal null is a practical detector.** It gives a protocol-specific
 floor. A CV score that does not exceed the floor is not evidence of prediction;
 the naive floor for the leak-prone model is 0.233 (p95), the purged floor 0.016.
 
-The real ETF check **supports the point-rank reversal at `h = 5`** (naive 8/8;
-all three honest protocols 1/8) but is mixed at `h = 20` (naive 5/8;
-walk-forward and purged k-fold 3/8; CPCV 7/8, bottom quartile). It is one
-survivor-selected sample; the `h = 5` absolute IC is close to its null floor
-and the holdout top is only 37% stable. It supports the mechanism but cannot
+The real ETF check is **consistent with a point-rank reversal at `h = 5`**
+(naive 8/8; all three honest protocols 1/8; P(bottom) = 0.756, P(top) = 0.367)
+but is mixed at `h = 20` (naive 5/8; walk-forward and purged k-fold 3/8; CPCV
+7/8, bottom quartile). The probabilities are not decisive. It is one
+survivor-selected sample; the `h = 5` absolute IC is close to its null floor and
+the holdout top is only 37% stable. It supports the mechanism but cannot
 establish a population ranking; the synthetic design carries the quantitative
 result.
 
@@ -545,11 +597,14 @@ survive; the continuous −0.50/+0.65 is not a tie artifact.
 ### 4.5 The real track is one sample, and the holdout is noisy
 
 The ETF universe is currently listed, hence survivor-selected. The holdout is a
-single path in a specific macro regime. A CV–holdout gap on real data confounds
-leakage with regime shift; the real label-shuffle null is the cleaner leakage
-diagnostic. The real track can illustrate, not establish, a population ranking.
-If the holdout cannot separate the models, that is reported as underpowered, not
-as confirmation.
+single path in a specific macro regime. It was evaluated in the pre-fix run and
+again after the embargo correction. The correction was chosen from the code and
+method audit, not from holdout results, but the holdout is no longer pristine;
+treat the real check as an external consistency check, not a confirmatory test.
+A CV–holdout gap on real data confounds leakage with regime shift; the real
+label-shuffle null is the cleaner leakage diagnostic. The real track can
+illustrate, not establish, a population ranking. If the holdout cannot separate
+the models, that is reported as underpowered, not as confirmation.
 
 ### 4.6 IC is not P&L
 
@@ -571,35 +626,40 @@ of scope. The project does not claim a trading strategy or an alpha.
 ## 5. Recommendations
 
 The evidence supports a **geometry-first** protocol design, with purge and
-embargo as second-order guards:
+embargo as second-order guards, not as an identified sizing rule:
 
 1. **Hold out contiguous blocks; never shuffle rows or days.** In this design
    the row-wise shuffle selected the worst model on 30/30 paths, and the
    whole-day shuffle did the same. A contiguous blocked split did not select a
-   bottom-quartile model even at `purge = 0`. The fold geometry is the
-   first-order control, not the purge length.
-2. **Purge at least `h` days** around every test block. The exact interval is
+   bottom-quartile model even at `purge = 0`. Fold geometry is the first-order
+   control.
+2. **If you purge, `h` is a conservative default.** The exact interval is
    `[a + 1 - h, b + h - 1]` for a contiguous block `[a, b]`. Purging less than
-   `h` leaves known label overlap; on a contiguous blocked split its marginal
-   effect on the decision is small, so treat `h` as a conservative default.
-3. **Embargo at least `h` days** after each test block, and lengthen it when
-   feature persistence exceeds the label horizon. Test `{0, h/2, h, 2h}` and
-   report the curve. On the contiguous grid the BQR is flat; the leaky model's
+   `h` leaves known label overlap, but the marginal decision effect on a
+   contiguous split is small; do not present `h` as an identified optimum.
+3. **If you embargo, test a curve around `h`.** Feature persistence can exceed
+   the label horizon. On the contiguous grid the BQR is flat; the leaky model's
    CV optimism falls at `purge = h`, but the curve is not monotone and the
-   selected-model bias does not move; the exact sizing rule is not identified.
-4. **Calibrate the protocol on a zero-signal null.** The null preserves the
-   feature and overlap structure but removes the signal. A CV IC that is not
-   above the null floor is not evidence of prediction.
-5. **Report rank stability, not just the winner.** BQR, Kendall tau, and the
-   selected model's rank interval are more decision-relevant than a single CV
-   score.
-6. **Keep a chronological holdout.** Purged k-fold and CPCV still train on
-   future blocks; a causal holdout checks whether the level is optimistic.
+   selected-model bias does not move. The exact sizing rule is not identified.
+4. **Calibrate on a zero-signal null for absolute inflation.** The null
+   preserves the feature and overlap structure but removes the signal. It does
+   not detect rank reversal; pair it with the BQR and rank-stability checks.
+5. **Report decision-tail metrics, not just the winner.** BQR, bottom-half and
+   worst-model rates, Kendall tau, and the selected model's rank interval are
+   more decision-relevant than a single CV score. BQR is a tail metric and does
+   not certify every selection.
+6. **Keep a chronological holdout, but count its uses.** Purged k-fold and CPCV
+   still train on future blocks; a causal holdout checks whether the level is
+   optimistic. Once the holdout has been evaluated more than once, report it as
+   an external check rather than a pristine test.
 
 The pre-registered `BQR` sizing rule is **not supported** by the contiguous
 grid: the baseline cell is already at zero, so there is no failure to reduce.
 The report keeps the negative result and replaces the rule with the
-geometry-first recommendation.
+geometry-first recommendation. This is the project's decision-reliability
+contribution: it distinguishes a protocol that is adequate on average from one
+that is reliable for the selection decision, and it shows where the standard
+sizing prescription stops being identified.
 
 ## 6. Reproduction
 

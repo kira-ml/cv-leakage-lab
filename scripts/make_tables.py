@@ -71,6 +71,7 @@ def main() -> None:
             "regime",
             "protocol",
             "BQR (Wilson 95%)",
+            "bottom-half rate (Wilson 95%)",
             "worst-model rate (Wilson 95%)",
             "Kendall tau",
             "selected bias",
@@ -99,11 +100,18 @@ def main() -> None:
                 worst_flags = [
                     row["worst"] for row in s["seed_metrics"] if row["protocol"] == p
                 ]
+                n_models = len(s["truth"]["models"])
+                bottom_half_flags = [
+                    row["selected_rank"] > n_models / 2
+                    for row in s["seed_metrics"]
+                    if row["protocol"] == p
+                ]
                 rows.append(
                     [
                         regime,
                         p,
                         _wilson_from_flags(bqr_flags, 2),
+                        _wilson_from_flags(bottom_half_flags, 2),
                         _wilson_from_flags(worst_flags, 2),
                         _ci(v["kendall_tau"], 2),
                         _ci(v["selected_bias"], 4),

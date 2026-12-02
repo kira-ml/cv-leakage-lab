@@ -1,11 +1,12 @@
 # Validation report
 
-**Date:** 2026-12-02
-**Repository:** https://github.com/kira-ml/cv-leakage-lab
+**Date:** 2026-12-03
+**Repository:** https://github.com/kira-ml/cv-leakage-lab (private during review)
 **Artifacts:** `summary/one_pager.pdf` (612 × 936 pt, one page),
 `results/summary/*.json`, `notebook/protocol_benchmark.ipynb`.
-**Status:** published at https://github.com/kira-ml/cv-leakage-lab
-(tag `v0.1.0`); this report documents that validated commit.
+**Status:** private review copy; publication postponed pending this
+decision-reliability audit. The tag `v0.1.0` is not publicly visible while the
+repository is private.
 
 ## 1. Claim audit
 
@@ -25,11 +26,17 @@
 | 12 | 60 truth seeds and 30 selection seeds, shared across four regimes | seed files: 30/60 per regime; same seed ranges | Design fact | PASS |
 | 13 | Real `h = 5`: naive rank 8/8; honest 1/8 | `real_summary.json`, holdout ranks | Observed, real single sample | PASS |
 | 14 | Real `h = 20`: naive 5/8; walk-forward/purged 3/8; CPCV 7/8 (bottom quartile) | same | Observed, real single sample | PASS |
-| 15 | 30 ETFs, 4,006 days, 10 features, 2022–2024 holdout | `dev_cv.json` meta; panel shape; 30 columns | Data fact | PASS |
+| 15 | 30 ETFs, 4,006–4,021 days depending on horizon, 10 features, 2022–2024 holdout | `dev_cv.json` meta; panel shape; 30 columns | Data fact | PASS |
 | 16 | 29 tests; frozen config; pre-registered design | `pytest`; `verify_results.py`; pre-registration | Verified | PASS |
+| 17 | BQR is not a finite-truth artifact | truth-bootstrap p05–p95: 100% naive, 0% honest | Observed, synthetic | PASS |
+| 18 | Zero BQR is a tail result, not a top-half guarantee | h20 bottom-half: WF 3.3%, purged 6.7%, CPCV 10.0%; BQR 0% | Observed, synthetic | PASS |
+| 19 | The real holdout is reused, not pristine | pre-fix and corrected evaluations; correction chosen from code audit | Design fact / disclosed | PASS |
+| 20 | The project is a decision-level benchmark, not a new splitter | standard purging/embargo/CPCV; contribution is BQR + negative sizing + null-scope evidence | Positioning | PASS |
 
-The page does **not** claim a market base rate, net-of-cost P&L, a universal
-sizing rule, or that the real model ranking matches the synthetic one.
+The page does **not** claim a market base rate, net-of-cost P&L, a new splitter,
+a universal sizing rule, or that the real model ranking matches the synthetic
+one. It now also states that BQR is a tail metric and does not certify every
+selection.
 
 ### Red-team corrections applied
 
@@ -56,17 +63,45 @@ sizing rule, or that the real model ranking matches the synthetic one.
 - The one-pager now says “GBM capacity” where depth and leaf size vary together.
 - The README offers the exact `requirements-lock.txt` install path before the
   compatible-range install.
+- BQR is now explicitly a **tail metric**; h20 honest bottom-half rates are
+  3.3–10.0% even though BQR is 0%.
+- The truth-bootstrap BQR is reported: 100% [100, 100] naive; 0% [0, 0] honest.
+- The real holdout is disclosed as reused after the embargo correction, not a
+  pristine confirmatory test.
+- The contribution is positioned as a decision-level benchmark, not a new
+  splitter; related work is cited.
+
+### Positioning: what is established and what this adds
+
+**Established:** overlapping labels create dependence; shuffled CV leaks;
+purging, embargo, and CPCV are standard; blocked/time-series CV and selection
+bias are established (López de Prado 2018; Kaufman et al. 2012; Kapoor &
+Narayanan 2023; Bailey & López de Prado 2014; Roberts et al. 2017; Bergmeir et
+al. 2018).
+
+**Added:** a decision-level benchmark with independent truth; BQR plus
+bottom-half/worst-model/selected-bias/regret/τ; a truth-bootstrap check; a
+negative sizing result; evidence that null calibration detects absolute
+inflation, not rank reversal; a real h5/h20 check; a reproducible harness.
+
+The project does not claim a new splitter, a new leakage mechanism, a market
+base rate, or a P&L result. The practical contribution is a model-risk review
+template: state the unacceptable tail, use independent truth, report decision
+tail metrics together, bootstrap the truth, calibrate the null, count holdout
+uses, and separate geometry from sizing.
 
 ## 2. Verification record
 
 | Check | Command | Result |
 |---|---|---|
 | Unit tests | `python -m pytest -q` | 29 passed |
-| Frozen hashes | `python scripts/verify_results.py` | config `5e7959…`; source `47b887…` (12 modules, LF-normalized) |
+| Frozen hashes | `python scripts/verify_results.py` | config `5e7959…`; source `2ca424…` (12 modules, LF-normalized) |
 | Clean-venv install + tests | fresh venv, `pip install -e ".[dev,docs]"`, `pytest` | 29 passed (pytest 9.1.1; 9.2.0 is excluded because it crashes on Python 3.10) |
-| GitHub Actions | `.github/workflows/tests.yml` | success on code commits `9d414a9`, `840106b`, `a60179d`; verifies results on every push |
+| GitHub Actions | `.github/workflows/tests.yml` | success on code commits `9d414a9`, `840106b`, `a60179d`, `c67c678`; verifies results on every push |
 | Clean GitHub clone | `git clone …`; `verify_results.py`; `pytest` | 0 failures; 29 passed |
 | Source-hash line endings | CRLF-normalized hash; `.gitattributes` LF | Windows worktree and clean LF clone match |
+| Truth bootstrap | `main_summary.json` `bottom_quartile_rate_truth` | 100% [100,100] naive; 0% [0,0] honest |
+| Threshold sensitivity | `main_summary.json` `bottom_half_rate`; `tables/main.md` | h20 honest 3.3–10.0%; naive 100% |
 | Integrity checks | `python scripts/verify_results.py` | 0 failures |
 | One-pager audit | `python scripts/audit_one_pager.py` | 0 failures |
 | PDF geometry | PyMuPDF | 1 page, 612 × 936 pt, bottom margin 9.02 pt |
@@ -107,18 +142,24 @@ This is recorded rather than hidden.
 - The 100% BQR is one leak-prone candidate's selection frequency, not a
   zoo-wide failure rate; without it, the naive split still selects the
   second-worst model 30/30.
-- The real ETF universe is survivor-selected and the holdout is one path.
+- The real ETF universe is survivor-selected and the holdout is one path. The
+  holdout was evaluated in the pre-fix and corrected runs; it is a reused
+  external check, not a pristine confirmatory test.
 - IC is not net-of-cost P&L.
+- BQR is a tail metric. At h20 the honest protocols' bottom-half rates are
+  3.3–10.0% even though their BQR is 0%.
 - The exact `h`-sized purge/embargo rule is not identified once blocks are
   contiguous; the sensitivity grid is flat in BQR.
 - Truth ranks 2–4 are statistically tied; the tie-robust check is reported but
   does not make the middle ranks identifiable.
 - The full 120-seed synthetic run was not repeated end-to-end during this
-  validation; one seed and the analysis rebuild were reproduced exactly.
+  validation; selection seeds 1000 and 1029, truth seeds 9000 and 9059, and the
+  summary rebuild were reproduced exactly.
 
 ## 5. Release decision
 
-**PASS for a local release candidate.** The one-pager, technical note, README,
-and notebook are consistent with the committed results. Public GitHub
-publication is conditional on the repository owner's authentication and a final
-commit; no claim of real-data population reproducibility is made.
+**PASS for a private decision-reliability review; publication remains
+postponed.** The one-pager, technical note, positioning note, README, and
+notebook are consistent with the committed results. The repository is private.
+A public release requires a fresh tag after this audit and the owner's explicit
+decision; no claim of real-data population reproducibility is made.

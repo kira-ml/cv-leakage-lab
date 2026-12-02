@@ -103,6 +103,16 @@ def verify_main() -> dict:
                 f"{regime}/{p}: tau matches raw",
                 abs(float(np.mean(taus)) - reported_tau) < 1e-9,
             )
+            reported = s["protocols"][p]
+            check(
+                f"{regime}/{p}: bottom-half >= BQR",
+                reported["bottom_half_rate"]["mean"]
+                >= reported["bottom_quartile_rate"]["mean"] - 1e-12,
+            )
+            check(
+                f"{regime}/{p}: truth-bootstrap BQR present",
+                reported.get("bottom_quartile_rate_truth") is not None,
+            )
     return summary
 
 

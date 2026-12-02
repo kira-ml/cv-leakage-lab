@@ -138,3 +138,28 @@ and presentation.
   `plotting.py`. The design/config hash is unchanged.
 - **Test pin.** `pytest` is bounded to `<9.2` because 9.2.0 crashes on Python
   3.10 before collection; the tested pin is 9.1.1.
+
+## 11. Decision-reliability audit (2026-12-03)
+
+The publication was postponed for a decision-reliability review. The following
+changes are positioning and disclosure, not new experiment results.
+
+- **Specialization framing.** The project is now explicitly a decision-level
+  benchmark of validation-protocol reliability, not a new splitter. The
+  technical note, README, and one-pager state that overlapping-label leakage and
+  purging/embargo/CPCV are established.
+- **Truth uncertainty.** The truth-bootstrap BQR is reported: 100% [100, 100]
+  for naive k-fold and 0% [0, 0] for each honest protocol at both horizons.
+- **Threshold sensitivity.** BQR is a tail metric. At h20 the honest protocols'
+  bottom-half selection rates are 3.3% (walk-forward), 6.7% (purged k-fold), and
+  10.0% (CPCV), even though their BQR is 0%.
+- **Null-floor scope.** The 10-path p95 is an order statistic near the sample
+  maximum; it is described as a descriptive floor, not a precise quantile.
+- **Holdout reuse.** The real holdout was evaluated in the pre-fix and corrected
+  runs. The correction was chosen from the code/method audit, not the holdout,
+  but the holdout is disclosed as reused.
+- **Positioning and related work.** The note now cites López de Prado (2018),
+  Kaufman et al. (2012), Kapoor & Narayanan (2023), Bailey & López de Prado
+  (2014), Roberts et al. (2017), and Bergmeir et al. (2018).
+- **Publication state.** The repository was made private during the review; the
+  public tag is not visible until a new release decision.

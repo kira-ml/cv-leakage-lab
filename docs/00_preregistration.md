@@ -297,7 +297,7 @@ above. Pilot numbers are not quoted as confirmatory evidence.
 
 - Config: `configs/main.json`.
 - Config SHA256: `5e7959b76e85c06799e6cda68b4ff6e2006288a3b7022b4abe236806a36cbf43`.
-- Experiment source SHA256: `47b887d69c66c219a91e7fa5c3257a85da46877bec3b4c798dd106dc47fc3f2c`.
+- Experiment source SHA256: `2ca4245597f13c32cc520685ee97c67c2365b0e52675675e00c9cdca05ac1ae2`.
 - Modules covered: `src/cvlab/{__init__,generator,models,panel,protocols,metrics,runner,analysis,extras,realdata,intervals,plotting}.py`.
 - **Post-run correction (2026-12-02):** the original embargo implementation
   removed `[b+1, b+e]`, a subset of the purge for `e <= h-1`. It was corrected

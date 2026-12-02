@@ -22,7 +22,9 @@ def code(text: str):
 cells = [
     md(
         """
-# Overlapping labels, inverted rankings
+# Decision Reliability for Financial ML
+
+### Overlapping labels, inverted rankings
 
 **Question.** When labels overlap, how much optimism does each validation
 protocol induce, and how often does the protocol select a model that is

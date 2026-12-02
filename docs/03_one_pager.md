@@ -72,24 +72,22 @@ zoo-wide rate. The real ETF holdout is one survivor-selected sample: at
 and all honest protocols the best (1/8; +0.026 IC); at `h = 20`, naive ranks
 5/8, walk-forward/purged 3/8, CPCV 7/8 (bottom quartile). The real ranking is
 not the synthetic ranking. One survivor-selected path, not a population
-estimate. IC is not net-of-cost P&amp;L; adjacent models
-are not always cleanly separated; the exact sizing rule is not identified once
-blocks are contiguous.
+estimate. IC is not net-of-cost P&amp;L; BQR is a tail metric; adjacent models
+are not always cleanly separated; the exact sizing rule is not identified.
 
-**Why it matters.** Validation design is a first-order control on
-model-selection reliability. A protocol can be anti-correlated with truth under
-a common split; the score alone hides the decision risk. The mechanism is not
-ETF-specific: any `h`-step overlapping label creates the same train/test
-dependence.
+**Why it matters.** For decision reliability and model-risk review, not just
+model tuning. A protocol can be anti-correlated with truth under a common split;
+the score alone hides the decision risk. The mechanism is not ETF-specific: any
+`h`-step overlapping label creates the same train/test dependence.
 
 ### Design and communication
 
-The page is a research note, not a project flyer: a navy masthead states the
-contribution, one forest plot carries the decision-level result, and the
-limitations sit beside the practical rule rather than in a footnote. The
-closing colophon states what others can reuse. The text avoids first-person
-claims and treats the 100% as a candidate-specific selection frequency, not a
-zoo-wide failure rate.
+The page is a decision-reliability research note, not a project flyer: a navy
+masthead states the contribution, one forest plot carries the decision-level
+result, and the limitations sit beside the practical rule rather than in a
+footnote. The closing colophon states what others can reuse. The text avoids
+first-person claims and treats the 100% as a candidate-specific selection
+frequency, not a zoo-wide failure rate.
 
 ### Open artifact
 
@@ -103,6 +101,7 @@ real panel is pinned by SHA256.
 
 **Evidence:** `results/summary/main_summary.json`,
 `sensitivity_h20_high.json`, `null_summary.json`, `real_summary.json`,
-`docs/02_technical_note.md`, `notebook/protocol_benchmark.ipynb`.
+`docs/02_technical_note.md`, `docs/06_decision_reliability.md`,
+`notebook/protocol_benchmark.ipynb`.
 **Design:** pre-registered in `docs/00_preregistration.md`; frozen config
 `configs/main.json`; 29 tests.

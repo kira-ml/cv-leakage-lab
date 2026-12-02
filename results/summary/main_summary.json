@@ -64,6 +64,12 @@
             "ci_hi": 1.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 1.0,
+            "ci_lo": 1.0,
+            "ci_hi": 1.0,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 1.0,
             "p50": 1.0,
@@ -145,6 +151,12 @@
           "protocol": "naive_day_kfold",
           "n": 30,
           "bottom_quartile_rate": {
+            "mean": 1.0,
+            "ci_lo": 1.0,
+            "ci_hi": 1.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
             "mean": 1.0,
             "ci_lo": 1.0,
             "ci_hi": 1.0,
@@ -234,6 +246,12 @@
             "mean": 0.0,
             "ci_lo": 0.0,
             "ci_hi": 0.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
+            "mean": 0.03333333333333333,
+            "ci_lo": 0.0,
+            "ci_hi": 0.1,
             "n": 30
           },
           "bottom_quartile_rate_truth": {
@@ -326,6 +344,12 @@
             "ci_hi": 0.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 0.03333333333333333,
+            "ci_lo": 0.0,
+            "ci_hi": 0.1,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 0.0,
             "p50": 0.0,
@@ -413,6 +437,12 @@
             "mean": 0.0,
             "ci_lo": 0.0,
             "ci_hi": 0.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
+            "mean": 0.06666666666666667,
+            "ci_lo": 0.0,
+            "ci_hi": 0.16666666666666666,
             "n": 30
           },
           "bottom_quartile_rate_truth": {
@@ -504,6 +534,12 @@
             "mean": 0.0,
             "ci_lo": 0.0,
             "ci_hi": 0.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
+            "mean": 0.1,
+            "ci_lo": 0.0,
+            "ci_hi": 0.23333333333333334,
             "n": 30
           },
           "bottom_quartile_rate_truth": {
@@ -12810,6 +12846,12 @@
             "ci_hi": 0.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 0.0,
             "p50": 0.0,
@@ -12893,6 +12935,12 @@
           "protocol": "naive_day_kfold",
           "n": 30,
           "bottom_quartile_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
             "mean": 0.0,
             "ci_lo": 0.0,
             "ci_hi": 0.0,
@@ -12987,6 +13035,12 @@
             "ci_hi": 0.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 0.0,
             "p50": 0.0,
@@ -13069,6 +13123,12 @@
           "protocol": "walk_forward_purged",
           "n": 30,
           "bottom_quartile_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
             "mean": 0.0,
             "ci_lo": 0.0,
             "ci_hi": 0.0,
@@ -13161,6 +13221,12 @@
             "ci_hi": 0.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 0.0,
             "p50": 0.0,
@@ -13244,6 +13310,12 @@
           "protocol": "cpcv",
           "n": 30,
           "bottom_quartile_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
             "mean": 0.0,
             "ci_lo": 0.0,
             "ci_hi": 0.0,
@@ -25551,6 +25623,12 @@
             "ci_hi": 1.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 1.0,
+            "ci_lo": 1.0,
+            "ci_hi": 1.0,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 1.0,
             "p50": 1.0,
@@ -25637,6 +25715,12 @@
             "ci_hi": 1.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 1.0,
+            "ci_lo": 1.0,
+            "ci_hi": 1.0,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 1.0,
             "p50": 1.0,
@@ -25718,6 +25802,12 @@
           "protocol": "walk_forward",
           "n": 30,
           "bottom_quartile_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
             "mean": 0.0,
             "ci_lo": 0.0,
             "ci_hi": 0.0,
@@ -25812,6 +25902,12 @@
             "ci_hi": 0.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 0.0,
             "p50": 0.0,
@@ -25900,6 +25996,12 @@
             "ci_hi": 0.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 0.0,
             "p50": 0.0,
@@ -25983,6 +26085,12 @@
           "protocol": "cpcv",
           "n": 30,
           "bottom_quartile_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
             "mean": 0.0,
             "ci_lo": 0.0,
             "ci_hi": 0.0,
@@ -38289,6 +38397,12 @@
             "ci_hi": 0.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 0.0,
             "p50": 0.0,
@@ -38372,6 +38486,12 @@
           "protocol": "naive_day_kfold",
           "n": 30,
           "bottom_quartile_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
             "mean": 0.0,
             "ci_lo": 0.0,
             "ci_hi": 0.0,
@@ -38466,6 +38586,12 @@
             "ci_hi": 0.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 0.0,
             "p50": 0.0,
@@ -38549,6 +38675,12 @@
           "protocol": "walk_forward_purged",
           "n": 30,
           "bottom_quartile_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
             "mean": 0.0,
             "ci_lo": 0.0,
             "ci_hi": 0.0,
@@ -38642,6 +38774,12 @@
             "ci_hi": 0.0,
             "n": 30
           },
+          "bottom_half_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
           "bottom_quartile_rate_truth": {
             "p05": 0.0,
             "p50": 0.0,
@@ -38725,6 +38863,12 @@
           "protocol": "cpcv",
           "n": 30,
           "bottom_quartile_rate": {
+            "mean": 0.0,
+            "ci_lo": 0.0,
+            "ci_hi": 0.0,
+            "n": 30
+          },
+          "bottom_half_rate": {
             "mean": 0.0,
             "ci_lo": 0.0,
             "ci_hi": 0.0,

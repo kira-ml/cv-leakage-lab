@@ -272,7 +272,7 @@
     "relative_reduction_vs_00": 0.5
   },
   "config_sha256": "5e7959b76e85c06799e6cda68b4ff6e2006288a3b7022b4abe236806a36cbf43",
-  "experiment_source_sha256": "47b887d69c66c219a91e7fa5c3257a85da46877bec3b4c798dd106dc47fc3f2c",
+  "experiment_source_sha256": "2ca4245597f13c32cc520685ee97c67c2365b0e52675675e00c9cdca05ac1ae2",
   "experiment_modules": [
     "src/cvlab/__init__.py",
     "src/cvlab/generator.py",

@@ -190,7 +190,11 @@ def aggregate_protocol(
     rows = [m for m in seed_metrics if m["protocol"] == protocol]
     if not rows:
         return {"protocol": protocol, "n": 0}
+    n_models = len(truth["models"])
     bottom = np.array([r["bottom_quartile"] for r in rows], dtype=float)
+    bottom_half = np.array(
+        [r["selected_rank"] > n_models / 2 for r in rows], dtype=float
+    )
     worst = np.array([r["worst"] for r in rows], dtype=float)
     tau = np.array([r["tau"] for r in rows], dtype=float)
     regret = np.array([r["regret"] for r in rows], dtype=float)
@@ -209,6 +213,7 @@ def aggregate_protocol(
         "protocol": protocol,
         "n": len(rows),
         "bottom_quartile_rate": _rate_summary(bottom),
+        "bottom_half_rate": _rate_summary(bottom_half),
         "bottom_quartile_rate_truth": (
             bottom_quartile_under_truth(selected_idx, truth_boot)
             if truth_boot is not None

@@ -135,8 +135,8 @@
       <p class="subtitle">A controlled benchmark of how validation geometry decides which
       financial ML model reaches production — measured against independent truth.</p>
       <p class="contribution"><span class="tag">Contribution</span>a decision-level protocol
-      metric (BQR), an independent-truth benchmark, and a geometry-first validation rule —
-      released as a reproducible synthetic benchmark and auditable real-data check for
+      metric (BQR), an independent-truth benchmark, and a controlled test of the standard
+      geometry-first rule — released as a reproducible decision-reliability benchmark for
       model-risk and validation research.</p>
     </div>
     <div class="meta">
@@ -222,13 +222,13 @@
       base rate: its slow nuisance features are pure noise and asset-identifying, so the synthetic
       failure rate is an upper bound. The 100% is one candidate's selection
       frequency, not a zoo-wide rate; removing it still selects the second-worst
-      model 30/30. {{REAL_SCOPE}} IC is not net-of-cost P&amp;L; adjacent models
-      are not always cleanly separated; the exact sizing rule is not identified once blocks are
-      contiguous.</p>
-      <p class="why"><b>Why it matters.</b> For model-risk review and validation design, not just
-      model tuning. A protocol can be anti-correlated with truth under a common split; the score
-      alone hides the decision risk. The mechanism is not ETF-specific: any <i>h</i>-step
-      overlapping label creates the same train/test dependence.</p>
+      model 30/30. {{REAL_SCOPE}} IC is not net-of-cost P&amp;L; BQR is a tail metric;
+      adjacent models are not always cleanly separated; the exact sizing rule is not
+      identified.</p>
+      <p class="why"><b>Why it matters.</b> For decision reliability and model-risk review,
+      not just model tuning. A protocol can be anti-correlated with truth under a common
+      split; the score alone hides the decision risk. The mechanism is not ETF-specific: any
+      <i>h</i>-step overlapping label creates the same train/test dependence.</p>
     </div>
   </section>
 
