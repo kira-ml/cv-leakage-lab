@@ -58,6 +58,7 @@ sizing rule, or that the real model ranking matches the synthetic one.
 | Unit tests | `python -m pytest -q` | 29 passed |
 | Frozen hashes | `python scripts/verify_results.py` | config `5e7959…`; source `2ae950…` (12 modules) |
 | Clean-venv install + tests | fresh venv, `pip install -e ".[dev,docs]"`, `pytest` | 29 passed (pytest 9.1.1; 9.2.0 is excluded because it crashes on Python 3.10) |
+| GitHub Actions | `.github/workflows/tests.yml` | success on code commit `9d414a9`; docs/badge commits also passed |
 | Integrity checks | `python scripts/verify_results.py` | 0 failures |
 | One-pager audit | `python scripts/audit_one_pager.py` | 0 failures |
 | PDF geometry | PyMuPDF | 1 page, 612 × 936 pt, bottom margin 9.02 pt |
