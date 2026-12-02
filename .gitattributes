@@ -1,0 +1,9 @@
+# Normalize text files to LF in the repository and in checkouts.  This keeps
+# the frozen source hash identical on Windows and Linux.
+* text=auto eol=lf
+
+*.parquet binary
+*.png binary
+*.pdf binary
+*.jpg binary
+*.jpeg binary

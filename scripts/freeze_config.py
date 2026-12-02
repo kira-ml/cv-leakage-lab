@@ -48,7 +48,9 @@ def source_hash(paths: list[str]) -> str:
         path = ROOT / rel
         h.update(rel.encode("utf-8"))
         h.update(b"\0")
-        h.update(path.read_bytes())
+        # Normalize line endings so the hash is identical in a Windows worktree
+        # and a fresh LF checkout.  The committed blobs are LF.
+        h.update(path.read_bytes().replace(b"\r\n", b"\n"))
         h.update(b"\0")
     return h.hexdigest()
 

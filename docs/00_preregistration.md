@@ -297,7 +297,7 @@ above. Pilot numbers are not quoted as confirmatory evidence.
 
 - Config: `configs/main.json`.
 - Config SHA256: `5e7959b76e85c06799e6cda68b4ff6e2006288a3b7022b4abe236806a36cbf43`.
-- Experiment source SHA256: `2ae950d10fd85e55db5fe38709cd1282f7ebd7721917051251f60cf6a57b198c`.
+- Experiment source SHA256: `47b887d69c66c219a91e7fa5c3257a85da46877bec3b4c798dd106dc47fc3f2c`.
 - Modules covered: `src/cvlab/{__init__,generator,models,panel,protocols,metrics,runner,analysis,extras,realdata,intervals,plotting}.py`.
 - **Post-run correction (2026-12-02):** the original embargo implementation
   removed `[b+1, b+e]`, a subset of the purge for `e <= h-1`. It was corrected
@@ -310,3 +310,7 @@ above. Pilot numbers are not quoted as confirmatory evidence.
   `extras.py`, `realdata.py`, `intervals.py`, and `plotting.py`. This changes
   the attestation, not the experiment code or outputs. See
   `docs/04_analysis_notes.md` §10.
+- **Line-ending normalization (2026-12-02):** `source_hash` now normalizes
+  CRLF to LF before hashing, and `.gitattributes` enforces LF for text files.
+  This makes the declared hash identical in a Windows worktree and a fresh
+  Linux checkout. CI runs `verify_results.py` on every push.
