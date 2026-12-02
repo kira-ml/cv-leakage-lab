@@ -1,5 +1,7 @@
 # cv-leakage-lab — Overlapping Labels, Inverted Rankings
 
+[![tests](https://github.com/kira-ml/cv-leakage-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/kira-ml/cv-leakage-lab/actions/workflows/tests.yml)
+
 - **Started:** 2026-12-01
 - **Question:** How much optimism and rank reversal does each validation protocol
   induce when labels overlap, and how large must purge/embargo be to stop it?
