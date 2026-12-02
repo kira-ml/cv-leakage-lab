@@ -1,0 +1,26 @@
+{
+  "depth2_leaf100": {
+    "naive_cv_mean": 0.07748480174814329,
+    "purged_cv_mean": 0.003716869141587191,
+    "holdout_mean": -0.010259287306854239,
+    "naive_gap_mean": 0.0877440890549975,
+    "purged_gap_mean": 0.013976156448441432,
+    "n": 5
+  },
+  "depth4_leaf50": {
+    "naive_cv_mean": 0.15638938889564682,
+    "purged_cv_mean": 0.000299874369184646,
+    "holdout_mean": -0.011409128607816184,
+    "naive_gap_mean": 0.167798517503463,
+    "purged_gap_mean": 0.011709002977000832,
+    "n": 5
+  },
+  "depth8_leaf20": {
+    "naive_cv_mean": 0.22125482041773176,
+    "purged_cv_mean": -0.00026568850827715895,
+    "holdout_mean": -0.007857986175633902,
+    "naive_gap_mean": 0.2291128065933657,
+    "purged_gap_mean": 0.007592297667356744,
+    "n": 5
+  }
+}

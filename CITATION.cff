@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or its results, please cite the technical note and the repository."
+title: "Overlapping Labels, Inverted Rankings: A Controlled Benchmark of Cross-Validation Geometry for Financial ML"
+abstract: >-
+  A controlled benchmark of how validation geometry affects model selection
+  when financial labels overlap. It measures bottom-quartile selection rate,
+  rank agreement, selected-model optimism, and regret under naive k-fold,
+  walk-forward, purged k-fold, and CPCV, with an independent synthetic truth
+  and a single real ETF external check.
+authors:
+  - family-names: Talingting
+    given-names: Ken Ira L.
+date-released: "2026-12-02"
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/kira-ml/cv-leakage-lab"
+url: "https://github.com/kira-ml/cv-leakage-lab"

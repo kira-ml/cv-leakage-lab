@@ -1,0 +1,34 @@
+| regime | model | true IC | SE | rank | bottom-quartile width |
+|---|---|---|---|---|---|
+| h20_high | ridge_fast_a1 | +0.0317 | 0.0008 | 1 | 2 |
+| h20_high | ridge_all_a100 | +0.0253 | 0.0014 | 4 | 2 |
+| h20_high | ridge_all_a1e4 | +0.0253 | 0.0014 | 3 | 2 |
+| h20_high | ridge_all_a1e6 | +0.0254 | 0.0014 | 2 | 2 |
+| h20_high | ridge_slow_a1e4 | +0.0021 | 0.0020 | 7 | 2 |
+| h20_high | gbm_shallow_all | +0.0140 | 0.0018 | 5 | 2 |
+| h20_high | gbm_deep_all | +0.0094 | 0.0016 | 6 | 2 |
+| h20_high | gbm_deep_slow | +0.0002 | 0.0017 | 8 | 2 |
+| h20_low | ridge_fast_a1 | +0.0317 | 0.0008 | 1 | 2 |
+| h20_low | ridge_all_a100 | +0.0306 | 0.0007 | 4 | 2 |
+| h20_low | ridge_all_a1e4 | +0.0306 | 0.0007 | 3 | 2 |
+| h20_low | ridge_all_a1e6 | +0.0306 | 0.0007 | 2 | 2 |
+| h20_low | ridge_slow_a1e4 | +0.0006 | 0.0006 | 7 | 2 |
+| h20_low | gbm_shallow_all | +0.0276 | 0.0007 | 5 | 2 |
+| h20_low | gbm_deep_all | +0.0192 | 0.0006 | 6 | 2 |
+| h20_low | gbm_deep_slow | -0.0002 | 0.0004 | 8 | 2 |
+| h5_high | ridge_fast_a1 | +0.0674 | 0.0006 | 1 | 2 |
+| h5_high | ridge_all_a100 | +0.0657 | 0.0006 | 3 | 2 |
+| h5_high | ridge_all_a1e4 | +0.0657 | 0.0006 | 4 | 2 |
+| h5_high | ridge_all_a1e6 | +0.0658 | 0.0006 | 2 | 2 |
+| h5_high | ridge_slow_a1e4 | +0.0010 | 0.0012 | 7 | 2 |
+| h5_high | gbm_shallow_all | +0.0610 | 0.0006 | 5 | 2 |
+| h5_high | gbm_deep_all | +0.0486 | 0.0007 | 6 | 2 |
+| h5_high | gbm_deep_slow | +0.0004 | 0.0009 | 8 | 2 |
+| h5_low | ridge_fast_a1 | +0.0674 | 0.0006 | 1 | 2 |
+| h5_low | ridge_all_a100 | +0.0669 | 0.0006 | 3 | 2 |
+| h5_low | ridge_all_a1e4 | +0.0669 | 0.0006 | 4 | 2 |
+| h5_low | ridge_all_a1e6 | +0.0670 | 0.0006 | 2 | 2 |
+| h5_low | ridge_slow_a1e4 | +0.0006 | 0.0005 | 7 | 2 |
+| h5_low | gbm_shallow_all | +0.0646 | 0.0005 | 5 | 2 |
+| h5_low | gbm_deep_all | +0.0568 | 0.0005 | 6 | 2 |
+| h5_low | gbm_deep_slow | +0.0005 | 0.0004 | 8 | 2 |

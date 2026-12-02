@@ -1,0 +1,190 @@
+# cv-leakage-lab — Overlapping Labels, Inverted Rankings
+
+- **Started:** 2026-12-01
+- **Question:** How much optimism and rank reversal does each validation protocol
+  induce when labels overlap, and how large must purge/embargo be to stop it?
+- **Scope:** a controlled synthetic mechanism test plus one real-data external
+  check; the claims are bounded accordingly.
+- **Data:** synthetic generator (no external data); 30 currently listed US ETFs
+  from Yahoo Finance for the external check. Survivor-selected; disclosed.
+- **Status:** corrected rerun and release-candidate validation documented
+  (2026-12-02); see `docs/05_validation_report.md`. The GitHub release is the
+  validated commit.
+
+## What this measures
+
+The project separates two failures that are usually conflated:
+
+1. **Optimism**: the CV score is higher than true out-of-sample performance.
+2. **Rank reversal**: the protocol selects a model that is genuinely worse than
+   the alternatives. This is the decision-relevant failure.
+
+The primary estimand is the **bottom-quartile selection rate (BQR)**: the
+probability that the protocol's selected model falls in the true bottom
+quartile of the candidate ranking. The truth is estimated from 60 independent
+draws of the synthetic generator per regime, disjoint from the 30 paths used
+for model selection; the same 60 truth seeds and 30 selection seeds are reused
+across the four regimes. Secondary estimands are Kendall tau, selected-model
+optimism, and regret in IC units.
+
+## Design in one paragraph
+
+A 2×2 synthetic design crosses label horizon (`h = 5, 20`) with nuisance-feature
+persistence (`0.20, 0.99`). Eight fixed ridge/GBM candidates include a
+parsimonious model on the signal features and a high-capacity model on
+persistent nuisance features. Six protocols are compared: naive row k-fold,
+walk-forward, purged + embargoed blocked k-fold, CPCV, plus two mechanism
+ablations. The real track applies the same protocols and model families to a
+30-ETF panel with a final chronological holdout (2022–2024) and a
+block-bootstrapped arbiter.
+
+## Headline result
+
+In the `h = 20` persistent-nuisance stress case, naive row k-fold selected a
+bottom-quartile model on **30 of 30 paths** (BQR 100%; Wilson 95% CI
+88.6–100%), with Kendall τ = **−0.50** and selected-model bias
+**+0.218 IC** (mean across-model bias +0.063). Purged k-fold, CPCV, and
+walk-forward selected a bottom-quartile model on **0 of 30 paths** (Wilson
+95% CI 0–11.4%), with τ = +0.64 to +0.65 and selected-model bias +0.004 to
++0.006 IC. The `h = 5` case replicates the pattern (100% vs 0%).
+With fast nuisance characteristics the naive BQR falls to **0 of 30**: the
+failure is the interaction of label overlap, feature persistence, and model
+capacity, not a generic property of cross-validation.
+
+The corrected real ETF check **supports the point-rank reversal at `h = 5`**
+and is mixed at `h = 20`. At `h = 5`, naive k-fold selected the worst holdout model (rank
+8/8; −0.003 IC), while all honest protocols selected the best (rank 1/8;
++0.026). At `h = 20`, naive ranks 5/8, walk-forward and purged k-fold rank 3/8, and CPCV
+ranks 7/8 (bottom quartile). The real ranking is not the synthetic ranking.
+The naive development CV is mostly label-shuffle leakage at both horizons
+(null 0.125 and 0.264). This is one survivor-selected sample, not a population
+estimate; the technical note reports the full caveat.
+
+## Claim / evidence table
+
+| Claim | Evidence | Tier |
+|---|---|---|
+| Naive k-fold can select a truly bottom-quartile model when nuisance features are persistent | 30/30 paths in `h20_high` and `h5_high`; 0/30 in the fast-nuisance controls; removing the leak-prone candidate still selects the second-worst model 30/30 | Observed, synthetic |
+| Optimism and rank reversal are distinct failures | Naive selected-model bias +0.218 IC and τ −0.50 at `h20_high`; honest protocols +0.004–0.006 IC and τ +0.64–0.65 | Observed, synthetic |
+| The channel is temporal label overlap × persistence × capacity | Whole-day ablation 30/30; fast control 0/30; naive CV gap +0.088 → +0.229 as GBM depth rises | Observed / derived, synthetic |
+| The leak-prone model's naive CV is entirely leakage on the stress path | Zero-signal null mean 0.220 (p95 0.233) vs 0.218 in the synthetic signal case, for the same model | Observed, synthetic |
+| Purge/embargo sizing | 16-cell grid: BQR 0 everywhere; leaky-model optimism 0.0048 → 0.0009 at `(20,20)`, paired +0.0039 [0.0020, 0.0057]; selected bias flat; curve not monotone; decision rule not supported | Observed, synthetic |
+| Real ETF external check | `h=5`: naive rank 8/8, all honest 1/8; `h=20`: naive 5/8, walk-forward/purged 3/8, CPCV 7/8 (bottom quartile); label-shuffle null 0.125/0.264 | Observed, real single sample; h5 supports, h20 mixed |
+
+## Reproduction
+
+Tested on Windows with Python 3.10.0. The exact versions used for the committed
+results are in `requirements-lock.txt`.
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# POSIX:   source .venv/bin/activate
+pip install -e ".[dev,docs]"
+python -m playwright install chromium   # only needed to rebuild the one-pager
+python -m pytest -q
+
+# real panel: not committed; downloads the Yahoo Finance snapshot
+python scripts/fetch_data.py
+
+# confirmatory synthetic run (30 seeds × 4 regimes) and independent truth
+python scripts/run_truth.py --seeds 60 --start 9000 --n-jobs 4
+python scripts/run_synthetic.py --seeds 30 --start 1000 --n-jobs 4
+
+# diagnostics
+python scripts/run_sensitivity.py --regime h20_high --seeds 20 --n-jobs 4
+python scripts/run_sensitivity.py --regime h5_high --seeds 20 --n-jobs 4
+python scripts/run_null.py --regime h20_high --seeds 10 --n-jobs 4
+python scripts/run_null.py --regime h5_high --seeds 10 --n-jobs 4
+python scripts/run_injections.py --seeds 20 --n-jobs 4
+python scripts/run_injections.py --seeds 10 --start 2000 --null --n-jobs 4
+python scripts/run_capacity.py --seeds 5 --start 1100
+
+# real track (checkpointed per null shuffle; rerun to resume)
+python scripts/run_real.py --horizon 20 --null-shuffles 20
+python scripts/run_real.py --horizon 5 --null-shuffles 20
+
+# tables and figures
+python scripts/analyze_main.py --protocols naive_kfold,naive_day_kfold,walk_forward,walk_forward_purged,purged_kfold,cpcv
+python scripts/analyze_sensitivity.py --regime h20_high
+python scripts/analyze_sensitivity.py --regime h5_high
+python scripts/analyze_null.py
+python scripts/analyze_injections.py
+python scripts/analyze_real.py
+python scripts/analyze_ties.py
+python scripts/analyze_robustness.py
+python scripts/make_figures.py
+python scripts/make_tables.py
+python scripts/make_claims.py
+python scripts/verify_results.py
+
+# rendered one-pager (US Legal 8.5 x 13 in, one page)
+python summary/build_one_pager.py
+python scripts/audit_one_pager.py
+```
+
+`run_real.py` writes each completed null shuffle to `null.json`; rerunning the
+same command resumes from the checkpoint. `--reuse-dev` reuses a completed
+`dev_cv.json` instead of recomputing stage 1.
+
+### What is reproducible
+
+- **Synthetic track:** exact from the integer seeds and frozen config. A fresh
+  regeneration of selection seed 1000 and truth seed 9000 was compared
+  field-by-field with the committed JSON and matched, excluding the runtime
+  field. Protocol code, generator, truth, and seeds are frozen in
+  `configs/main.json`.
+- **Analyses:** `analyze_*.py` rebuild the summary JSON, tables, and figures from
+  the committed seed files; `verify_results.py` checks the config/source hashes,
+  seed counts, raw-summary consistency, and real holdout means.
+- **Real track:** the raw Yahoo Finance files are not redistributed. The manifest
+  records their SHA256; `fetch_data.py` re-downloads the current history, which
+  may differ. Exact real-data reproduction requires the same snapshot;
+  `real_summary.json` records both hashes (close
+  `b89b0fbca6b06e93d368624c30f0b786b3221bc0f769c87399ad1a6cdfa5c83d` and the
+  volume hash).
+  The real result is a single-sample external check, not a population estimate.
+- **One-pager:** the committed PDF/PNG are the reference artifacts. Rebuilding
+  requires Chromium via Playwright and the Google Fonts named in the template;
+  the PDF embeds the fonts.
+
+## Documents
+
+- `docs/00_preregistration.md` — frozen design, hypotheses, seeds, decision rule.
+- `docs/01_methods.md` — purge geometry, CPCV combinatorics, estimands.
+- `docs/02_technical_note.md` — results and interpretation.
+- `docs/03_one_pager.md` — text fallback for the designed one-pager.
+- `docs/04_analysis_notes.md` — deviations, embargo correction, shared-seed and
+  tie disclosures.
+- `docs/05_validation_report.md` — claim audit, verification record, and
+  reproducibility scope.
+- `notebook/protocol_benchmark.ipynb` — executable benchmark exhibit.
+- `summary/one_pager.pdf` / `.png` / `.html` — designed 8.5 × 13 in portrait
+  one-pager (requested as US Legal / Long Bond; 8.5 × 13 in is Long Bond/Folio),
+  one page (text fallback: `docs/03_one_pager.md`).
+
+## Repository layout
+
+- `src/cvlab/` — generator, protocols, models, metrics, and real-data loader.
+- `scripts/` — run, analyze, freeze, and verify entry points.
+- `configs/main.json` — frozen design and source hashes.
+- `results/` — committed seed outputs, aggregates, tables, and figures; layout in
+  `results/README.md`.
+- `notebook/` — executed benchmark exhibit.
+- `summary/` — designed one-pager (PDF/PNG/HTML), chart source, and build script.
+- `docs/` — pre-registration, methods, technical note, analysis notes.
+
+## License and data
+
+Code and text are released under the MIT License (`LICENSE`). The Yahoo Finance
+price/volume snapshot is not redistributed: `data/raw/manifest.json` records the
+source and SHA256, and `scripts/fetch_data.py` re-downloads it subject to
+Yahoo's terms. Third-party data remains subject to its own terms.
+
+## Limitations
+
+The synthetic DGP is a mechanism test, not a calibrated market simulator. Its
+slow nuisance features are pure noise and asset-identifying, so the synthetic
+leak is a stress-test upper bound. The real track is one survivor-selected ETF
+sample with a noisy holdout. IC is a statistical target, not a net-of-cost P&L.
+See the pre-registration §11 for the full list.

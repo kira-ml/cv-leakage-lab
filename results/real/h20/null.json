@@ -1,0 +1,3269 @@
+{
+  "models": [
+    "ridge_fast_a1",
+    "gbm_deep_all",
+    "gbm_deep_slow"
+  ],
+  "rows": [
+    {
+      "shuffle": 0,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.028660846798339232,
+            "gbm_deep_all": 0.21663676317085512,
+            "gbm_deep_slow": 0.22558945867492022
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.027889154319082766,
+            "gbm_deep_all": 0.03205734938091748,
+            "gbm_deep_slow": 0.04871047360067541
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.024885247288526743,
+            "gbm_deep_all": 0.03973689107833946,
+            "gbm_deep_slow": 0.04267960096112265
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.027162138986819698,
+            "gbm_deep_all": 0.050654631331954615,
+            "gbm_deep_slow": 0.05285518344666183
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 1,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.015433616142242092,
+            "gbm_deep_all": 0.26379343307810355,
+            "gbm_deep_slow": 0.2672031382600823
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.016895398769105292,
+            "gbm_deep_all": 0.05830840465663008,
+            "gbm_deep_slow": 0.05562977702367073
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.013691475543590032,
+            "gbm_deep_all": 0.057825506869920225,
+            "gbm_deep_slow": 0.059891251641019994
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.007305170573536475,
+            "gbm_deep_all": 0.05781859606125441,
+            "gbm_deep_slow": 0.054658697392513916
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 2,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.0193640421679261,
+            "gbm_deep_all": 0.2546736821600386,
+            "gbm_deep_slow": 0.27224053358547223
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.02032858050901551,
+            "gbm_deep_all": 0.0357855240956888,
+            "gbm_deep_slow": 0.0424364199318653
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.011736723091813686,
+            "gbm_deep_all": 0.07259896487469131,
+            "gbm_deep_slow": 0.08208155575280604
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.025287881994156193,
+            "gbm_deep_all": 0.0660701161536947,
+            "gbm_deep_slow": 0.057038478799247186
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 3,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": -0.0005040720115711705,
+            "gbm_deep_all": 0.25244182087955547,
+            "gbm_deep_slow": 0.2655603261780462
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.018780076829258252,
+            "gbm_deep_all": 0.05570467716850862,
+            "gbm_deep_slow": 0.06246068389853887
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": -0.018201323146473818,
+            "gbm_deep_all": 0.07038546273806323,
+            "gbm_deep_slow": 0.07423451462532328
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": -0.022496977802812387,
+            "gbm_deep_all": 0.07845717323004467,
+            "gbm_deep_slow": 0.08681210368426102
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 4,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.0510195353411979,
+            "gbm_deep_all": 0.2627669648287107,
+            "gbm_deep_slow": 0.2746372245964994
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.04992166076525841,
+            "gbm_deep_all": 0.06736028726970864,
+            "gbm_deep_slow": 0.07141800041156633
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.04963628070928806,
+            "gbm_deep_all": 0.0810109452736128,
+            "gbm_deep_slow": 0.0834363908707497
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.04918108418399303,
+            "gbm_deep_all": 0.07999550734719453,
+            "gbm_deep_slow": 0.0821343040803622
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 5,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.020228760312709464,
+            "gbm_deep_all": 0.22496247009670414,
+            "gbm_deep_slow": 0.22640856038875234
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.021497816969066653,
+            "gbm_deep_all": 0.024187406009092707,
+            "gbm_deep_slow": 0.03202887832427765
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.017304061014206264,
+            "gbm_deep_all": 0.04253225046643338,
+            "gbm_deep_slow": 0.060405849255831444
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.019819946616923153,
+            "gbm_deep_all": 0.03541015822842332,
+            "gbm_deep_slow": 0.049372500789815796
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 6,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": -0.0012415890151169797,
+            "gbm_deep_all": 0.2711499588298604,
+            "gbm_deep_slow": 0.278442177395777
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": -0.020681905213442982,
+            "gbm_deep_all": 0.06672933405818064,
+            "gbm_deep_slow": 0.07656844487955107
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": -0.030123178759641864,
+            "gbm_deep_all": 0.08193014992766307,
+            "gbm_deep_slow": 0.09959863393656984
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": -0.016993380623279056,
+            "gbm_deep_all": 0.09751978518937253,
+            "gbm_deep_slow": 0.10656020799589595
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 7,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.005170701428474081,
+            "gbm_deep_all": 0.2539364307483364,
+            "gbm_deep_slow": 0.2556555461038339
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": -0.0023765149434087007,
+            "gbm_deep_all": 0.08635755758213225,
+            "gbm_deep_slow": 0.06474192167581581
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": -0.01085654702370306,
+            "gbm_deep_all": 0.07623494147098935,
+            "gbm_deep_slow": 0.05581066371894035
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": -0.014830448525313091,
+            "gbm_deep_all": 0.07737978885595875,
+            "gbm_deep_slow": 0.053920481753023886
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 8,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.01905159376823792,
+            "gbm_deep_all": 0.24790859959679598,
+            "gbm_deep_slow": 0.2837147619355259
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.01796671220167715,
+            "gbm_deep_all": 0.0526621003896831,
+            "gbm_deep_slow": 0.05987129927618169
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.01781524600303512,
+            "gbm_deep_all": 0.04930126933612561,
+            "gbm_deep_slow": 0.06130048959354386
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.018360251358225856,
+            "gbm_deep_all": 0.04329398203748129,
+            "gbm_deep_slow": 0.06563793714018523
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 9,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.036486808520929975,
+            "gbm_deep_all": 0.23761849894661974,
+            "gbm_deep_slow": 0.24228816135612227
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.03573346755495042,
+            "gbm_deep_all": 0.013100004913597727,
+            "gbm_deep_slow": 0.03258258680277447
+          },
+          "selected": "ridge_fast_a1",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            1,
+            3,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.037166983850432496,
+            "gbm_deep_all": 0.045354930866819486,
+            "gbm_deep_slow": 0.06282264136542895
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.03628542668951864,
+            "gbm_deep_all": 0.05687329904504865,
+            "gbm_deep_slow": 0.07006321117200834
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 10,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.04565386120499832,
+            "gbm_deep_all": 0.2565635935017877,
+            "gbm_deep_slow": 0.25300726109668925
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.04218564725233301,
+            "gbm_deep_all": 0.07401164675376815,
+            "gbm_deep_slow": 0.06248286782403364
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.047428953013365284,
+            "gbm_deep_all": 0.06125419639358263,
+            "gbm_deep_slow": 0.06434764908945247
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.04629312312310764,
+            "gbm_deep_all": 0.0813150969203795,
+            "gbm_deep_slow": 0.07800255205125202
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 11,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.0698208825947107,
+            "gbm_deep_all": 0.26323803551404046,
+            "gbm_deep_slow": 0.2707138090701889
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.000736122140769401,
+            "gbm_deep_all": 0.08249130406536151,
+            "gbm_deep_slow": 0.082050072395211
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.06016476536929925,
+            "gbm_deep_all": 0.06419394748567571,
+            "gbm_deep_slow": 0.06359248540579923
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.06855569881303639,
+            "gbm_deep_all": 0.08149334027091804,
+            "gbm_deep_slow": 0.07542743665251174
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 12,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.048468939509794244,
+            "gbm_deep_all": 0.26757218460577353,
+            "gbm_deep_slow": 0.2749252630045281
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.04896391131889594,
+            "gbm_deep_all": 0.08267957818189266,
+            "gbm_deep_slow": 0.07774555800330066
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.04864182935217073,
+            "gbm_deep_all": 0.09919769082231855,
+            "gbm_deep_slow": 0.09365464348086248
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.04822447360063001,
+            "gbm_deep_all": 0.09230852416554162,
+            "gbm_deep_slow": 0.0926089045087848
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 13,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.019450770321358814,
+            "gbm_deep_all": 0.28082623371100646,
+            "gbm_deep_slow": 0.29407364054569496
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": -0.06797873785142336,
+            "gbm_deep_all": 0.08704328422478326,
+            "gbm_deep_slow": 0.09355709566164137
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": -0.017131817751949618,
+            "gbm_deep_all": 0.09258098472076365,
+            "gbm_deep_slow": 0.08989649217455363
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.012695935211096734,
+            "gbm_deep_all": 0.10529412194497305,
+            "gbm_deep_slow": 0.10911126758122996
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 14,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.005408002405993209,
+            "gbm_deep_all": 0.23345372934581576,
+            "gbm_deep_slow": 0.2488080014219307
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": -0.015390067930173551,
+            "gbm_deep_all": 0.021810265414651506,
+            "gbm_deep_slow": 0.035732779180479714
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": -0.014404346184466746,
+            "gbm_deep_all": 0.05006100506049769,
+            "gbm_deep_slow": 0.06219684875637963
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": -0.0009881192489168292,
+            "gbm_deep_all": 0.055087498470581996,
+            "gbm_deep_slow": 0.0632397053641946
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 15,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.01652425504742009,
+            "gbm_deep_all": 0.2630621666850581,
+            "gbm_deep_slow": 0.2670248030158544
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.011859262076441167,
+            "gbm_deep_all": 0.0584474824633196,
+            "gbm_deep_slow": 0.06281892127778456
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.005134103813220167,
+            "gbm_deep_all": 0.037990809986875596,
+            "gbm_deep_slow": 0.059543389533636276
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.01797523802762891,
+            "gbm_deep_all": 0.06108061072063483,
+            "gbm_deep_slow": 0.07378729900012067
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 16,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.019202133663576322,
+            "gbm_deep_all": 0.2428340729100539,
+            "gbm_deep_slow": 0.2598155790793545
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.016082772844792998,
+            "gbm_deep_all": 0.04145132741846221,
+            "gbm_deep_slow": 0.04430636571346617
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.01958267240589885,
+            "gbm_deep_all": 0.04931085820067441,
+            "gbm_deep_slow": 0.05055702143808989
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.017088555082970667,
+            "gbm_deep_all": 0.05737216130266641,
+            "gbm_deep_slow": 0.04166267495094571
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 17,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": -0.011618679388458996,
+            "gbm_deep_all": 0.27644234546024954,
+            "gbm_deep_slow": 0.2869021205938651
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": -0.019790545860379233,
+            "gbm_deep_all": 0.05178876147945374,
+            "gbm_deep_slow": 0.07034733753818191
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": -0.05735118534789289,
+            "gbm_deep_all": 0.09449510295539486,
+            "gbm_deep_slow": 0.09997416028021344
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": -0.031021266310506567,
+            "gbm_deep_all": 0.10521263974556139,
+            "gbm_deep_slow": 0.10251776231311699
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 18,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": -0.0027034686974676055,
+            "gbm_deep_all": 0.27561733044638953,
+            "gbm_deep_slow": 0.2688858671516707
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": -0.016651923568933826,
+            "gbm_deep_all": 0.05432733526281856,
+            "gbm_deep_slow": 0.06270647398083568
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.010421305047038625,
+            "gbm_deep_all": 0.0816600837786898,
+            "gbm_deep_slow": 0.07601695746355093
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.014658025061529656,
+            "gbm_deep_all": 0.09884472463169348,
+            "gbm_deep_slow": 0.08990638550835978
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    },
+    {
+      "shuffle": 19,
+      "protocols": {
+        "naive_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.02701293938154631,
+            "gbm_deep_all": 0.25092335157329915,
+            "gbm_deep_slow": 0.25795426922546805
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.8,
+            "min_train_frac": 0.8,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              3249,
+              3251,
+              3251,
+              3248,
+              3249
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "walk_forward": {
+          "scores": {
+            "ridge_fast_a1": 0.027940880487767807,
+            "gbm_deep_all": 0.0713663091229152,
+            "gbm_deep_slow": 0.07200977223953518
+          },
+          "selected": "gbm_deep_slow",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            2,
+            1
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.6399631109744852,
+            "min_train_frac": 0.3999385182908085,
+            "mean_test_frac": 0.1200122963418383,
+            "test_days_per_split": [
+              390,
+              391,
+              390,
+              391,
+              390
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "purged_kfold": {
+          "scores": {
+            "ridge_fast_a1": 0.029719382646802725,
+            "gbm_deep_all": 0.08432244365683247,
+            "gbm_deep_slow": 0.08296229490930782
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 5,
+            "mean_train_frac": 0.7857362434675684,
+            "min_train_frac": 0.7820473409160774,
+            "mean_test_frac": 0.2,
+            "test_days_per_split": [
+              651,
+              651,
+              651,
+              650,
+              650
+            ]
+          },
+          "mean_pred_count": 1.0
+        },
+        "cpcv": {
+          "scores": {
+            "ridge_fast_a1": 0.023724214270954055,
+            "gbm_deep_all": 0.08663144433107264,
+            "gbm_deep_slow": 0.08060698577689013
+          },
+          "selected": "gbm_deep_all",
+          "model_order": [
+            "ridge_fast_a1",
+            "gbm_deep_all",
+            "gbm_deep_slow"
+          ],
+          "cv_rank": [
+            3,
+            1,
+            2
+          ],
+          "fold_scores": {
+            "ridge_fast_a1": [],
+            "gbm_deep_all": [],
+            "gbm_deep_slow": []
+          },
+          "fold_summary": {
+            "n_splits": 15,
+            "mean_train_frac": 0.6428937391126139,
+            "min_train_frac": 0.6311097448509069,
+            "mean_test_frac": 0.3333333333333332,
+            "test_days_per_split": [
+              1085,
+              1085,
+              1085,
+              1085,
+              1085,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084,
+              1084
+            ]
+          },
+          "mean_pred_count": 5.0
+        }
+      }
+    }
+  ]
+}

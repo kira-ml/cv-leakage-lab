@@ -1,0 +1,38 @@
+{
+  "seed": 1103,
+  "variants": {
+    "depth2_leaf100": {
+      "params": {
+        "max_depth": 2,
+        "min_samples_leaf": 100
+      },
+      "naive_kfold": 0.07265897201289515,
+      "purged_kfold": -0.0035237368914111124,
+      "holdout_ic": -1.305433158708501e-05,
+      "naive_gap": 0.07267202634448224,
+      "purged_gap": -0.0035106825598240276
+    },
+    "depth4_leaf50": {
+      "params": {
+        "max_depth": 4,
+        "min_samples_leaf": 50
+      },
+      "naive_kfold": 0.15847392711411437,
+      "purged_kfold": 0.0009590788410418727,
+      "holdout_ic": 0.0051140149188889,
+      "naive_gap": 0.15335991219522546,
+      "purged_gap": -0.004154936077847027
+    },
+    "depth8_leaf20": {
+      "params": {
+        "max_depth": 8,
+        "min_samples_leaf": 20
+      },
+      "naive_kfold": 0.22263576400658142,
+      "purged_kfold": 0.0019192939920620708,
+      "holdout_ic": 0.007607711607905603,
+      "naive_gap": 0.2150280523986758,
+      "purged_gap": -0.005688417615843532
+    }
+  }
+}

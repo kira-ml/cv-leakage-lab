@@ -1,0 +1,114 @@
+# Validation report
+
+**Date:** 2026-12-02
+**Repository:** https://github.com/kira-ml/cv-leakage-lab
+**Artifacts:** `summary/one_pager.pdf` (612 × 936 pt, one page),
+`results/summary/*.json`, `notebook/protocol_benchmark.ipynb`.
+**Status:** local release candidate; GitHub push pending authentication.
+
+## 1. Claim audit
+
+| # | Claim on the one-pager | Evidence | Tier | Result |
+|---|---|---|---|---|
+| 1 | Naive `k`-fold selected a bottom-quartile model 30/30 at `h = 20` | `main_summary.json`, `h20_high/naive_kfold` BQR 1.00 [0.886, 1.00] | Observed, synthetic | PASS |
+| 2 | Purged, CPCV, walk-forward selected 0/30 | same, BQR 0.00 [0.00, 0.114] each | Observed, synthetic | PASS |
+| 3 | Kendall τ = −0.50 | `h20_high/naive_kfold` τ = −0.5024 [−0.533, −0.469] | Observed, synthetic | PASS |
+| 4 | Selected-model bias +0.22 IC (mean +0.06) | selected bias +0.2176 [0.2145, 0.2205]; mean bias +0.0630 | Observed, synthetic | PASS |
+| 5 | Honest τ ≈ +0.65; selected-model bias +0.004…+0.006 | τ 0.6405–0.6452; bias 0.0047–0.0057 | Observed, synthetic | PASS |
+| 6 | Same pattern at `h = 5` | naive 30/30; honest 0/30; τ 0.80–0.82 | Observed, synthetic | PASS |
+| 7 | Fast-nuisance control 0/30 | `h20_low`, `h5_low` BQR 0/30 | Observed, synthetic | PASS |
+| 8 | Whole-day shuffle reproduces the leak (100%) | `naive_day_kfold` 30/30, τ −0.45 | Observed, synthetic | PASS |
+| 9 | Naive CV gap +0.09 → +0.23 with GBM depth; holdout ≈0 | capacity table +0.088, +0.168, +0.229; holdout −0.010, −0.011, −0.008 | Observed, synthetic | PASS |
+| 10 | Contiguous blocked split leaks 0.005 at `purge = 0`, 0.001 at `purge = h`; no BQR | sensitivity `(0,0)` +0.0048, `(20,20)` +0.0009; BQR 0/20 | Observed, synthetic | PASS |
+| 11 | BQR grid flat; null floor 0.233 vs 0.016 | sensitivity 0/20 every cell; null p95 0.233 vs 0.016 | Observed, synthetic | PASS |
+| 12 | 60 truth seeds and 30 selection seeds, shared across four regimes | seed files: 30/60 per regime; same seed ranges | Design fact | PASS |
+| 13 | Real `h = 5`: naive rank 8/8; honest 1/8 | `real_summary.json`, holdout ranks | Observed, real single sample | PASS |
+| 14 | Real `h = 20`: naive 5/8; walk-forward/purged 3/8; CPCV 7/8 (bottom quartile) | same | Observed, real single sample | PASS |
+| 15 | 30 ETFs, 4,006 days, 10 features, 2022–2024 holdout | `dev_cv.json` meta; panel shape; 30 columns | Data fact | PASS |
+| 16 | 29 tests; frozen config; pre-registered design | `pytest`; `verify_results.py`; pre-registration | Verified | PASS |
+
+The page does **not** claim a market base rate, net-of-cost P&L, a universal
+sizing rule, or that the real model ranking matches the synthetic one.
+
+### Red-team corrections applied
+
+- The lead no longer calls the naive protocol "unbiased on average"; its mean
+  bias is +0.063 IC and its selected-model bias is +0.218 IC.
+- "Optimism +0.22" is labeled **selected-model bias**, distinct from mean
+  optimism.
+- The real `h = 20` sentence now says CPCV selected rank 7/8 (bottom quartile),
+  not merely "honest 3–7/8"; the page also states that the real ranking is not
+  the synthetic ranking.
+- The leave-one-model-out check reports both the strict width (1/7, 0/30) and a
+  fixed 25% width (2/7, 30/30); the strict 0% is a denominator artifact.
+- The purge/embargo recommendation is a conservative default, not a supported
+  sizing rule.
+- The null-floor rule is scoped to absolute inflation and paired with the BQR
+  check; the leaky h20 CV (0.218) is below the null p95 (0.233).
+- "GBM depth" is corrected to "GBM capacity" because depth and leaf size vary
+  together.
+- The source hash now covers all 12 experiment modules, including `extras.py`,
+  `realdata.py`, `intervals.py`, and `plotting.py`.
+
+## 2. Verification record
+
+| Check | Command | Result |
+|---|---|---|
+| Unit tests | `python -m pytest -q` | 29 passed |
+| Frozen hashes | `python scripts/verify_results.py` | config `5e7959…`; source `2ae950…` (12 modules) |
+| Clean-venv install + tests | fresh venv, `pip install -e ".[dev,docs]"`, `pytest` | 29 passed (pytest 9.1.1; 9.2.0 is excluded because it crashes on Python 3.10) |
+| Integrity checks | `python scripts/verify_results.py` | 0 failures |
+| One-pager audit | `python scripts/audit_one_pager.py` | 0 failures |
+| PDF geometry | PyMuPDF | 1 page, 612 × 936 pt, bottom margin 9.02 pt |
+| Template tokens | `audit_one_pager.py` | none |
+| Notebook | `nbconvert --execute` | 12/12 code cells, 0 error outputs |
+| Synthetic seed reproduction | regenerate seeds 1000 (`h20`) and 1029 (`h5`); truth 9000 and 9059 | field-for-field identical, excluding `elapsed_sec` |
+| Summary rebuild | `analyze_main.py` to a separate output | `main_summary.json` identical |
+| Real `h = 20` | corrected additive embargo | naive 5/8; WF/purged 3/8; CPCV 7/8 |
+| Real `h = 5` | corrected additive embargo | naive 8/8; all honest 1/8 |
+
+The clean-venv check initially installed pytest 9.2.0 and failed before test
+collection with `AttributeError: 'NodeId' object has no attribute '_str_cache'`.
+The dev dependency is now bounded to `pytest>=8,<9.2`; the tested pin is 9.1.1.
+This is recorded rather than hidden.
+
+## 3. Reproducibility scope
+
+- **Synthetic track:** exact from the integer seeds and frozen config; verified
+  on selection seeds 1000 (`h20`) and 1029 (`h5`) and truth seeds 9000 and 9059.
+  The committed seed files are the evidence base.
+- **Analyses:** the main summary rebuilds identically from the committed seeds;
+  `verify_results.py` checks hashes, seed counts, raw-summary consistency, and
+  real holdout means.
+- **Real track:** the raw Yahoo Finance snapshot is not redistributed. The
+  manifest records both parquet hashes; `real_summary.json` carries them in
+  `data_manifest` (close
+  `b89b0fbca6b06e93d368624c30f0b786b3221bc0f769c87399ad1a6cdfa5c83d`).
+  `fetch_data.py` re-downloads current history, which may differ. Exact real
+  reproduction requires the same snapshot. The real result is one
+  survivor-selected sample, not a population estimate.
+- **One-pager:** the committed PDF/PNG are the reference artifacts. Rebuilding
+  requires Chromium via Playwright and the Google Fonts named in the template;
+  the PDF embeds the fonts.
+
+## 4. Limitations that remain
+
+- The synthetic DGP is a stress test, not a calibrated market simulator.
+- The 100% BQR is one leak-prone candidate's selection frequency, not a
+  zoo-wide failure rate; without it, the naive split still selects the
+  second-worst model 30/30.
+- The real ETF universe is survivor-selected and the holdout is one path.
+- IC is not net-of-cost P&L.
+- The exact `h`-sized purge/embargo rule is not identified once blocks are
+  contiguous; the sensitivity grid is flat in BQR.
+- Truth ranks 2–4 are statistically tied; the tie-robust check is reported but
+  does not make the middle ranks identifiable.
+- The full 120-seed synthetic run was not repeated end-to-end during this
+  validation; one seed and the analysis rebuild were reproduced exactly.
+
+## 5. Release decision
+
+**PASS for a local release candidate.** The one-pager, technical note, README,
+and notebook are consistent with the committed results. Public GitHub
+publication is conditional on the repository owner's authentication and a final
+commit; no claim of real-data population reproducibility is made.

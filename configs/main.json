@@ -1,0 +1,290 @@
+{
+  "project": "cv-leakage-lab",
+  "frozen_at": "2026-12-01",
+  "preregistration": "docs/00_preregistration.md",
+  "dgp": {
+    "n_assets": 80,
+    "n_days": 3000,
+    "n_features": 10,
+    "n_signal": 3,
+    "horizon": 20,
+    "dev_frac": 0.6,
+    "nuisance_persistence": 0.99,
+    "signal_persistence": [
+      0.2,
+      0.4,
+      0.6
+    ],
+    "signal_scale": 0.001,
+    "signal_weights": [
+      1.0,
+      0.7,
+      0.5
+    ],
+    "idio_vol": 0.01,
+    "factor_vol": 0.008,
+    "n_factors": 3,
+    "vol_persistence": 0.95,
+    "vol_of_vol": 0.2,
+    "slow_ar": 0.95,
+    "slow_ar_weight": 0.15,
+    "seed": 0
+  },
+  "regimes": {
+    "h5_low": {
+      "horizon": 5,
+      "nuisance_persistence": 0.2
+    },
+    "h5_high": {
+      "horizon": 5,
+      "nuisance_persistence": 0.99
+    },
+    "h20_low": {
+      "horizon": 20,
+      "nuisance_persistence": 0.2
+    },
+    "h20_high": {
+      "horizon": 20,
+      "nuisance_persistence": 0.99
+    }
+  },
+  "protocols": {
+    "naive_kfold": {
+      "n_splits": 5,
+      "purge": 0,
+      "embargo": 0
+    },
+    "walk_forward": {
+      "n_splits": 5,
+      "initial_train_frac": 0.4,
+      "purge": 0,
+      "embargo": 0
+    },
+    "purged_kfold": {
+      "n_splits": 5,
+      "purge": "h",
+      "embargo": "h"
+    },
+    "cpcv": {
+      "n_groups": 6,
+      "n_test_groups": 2,
+      "purge": "h",
+      "embargo": "h"
+    },
+    "naive_day_kfold": {
+      "n_splits": 5,
+      "purge": 0,
+      "embargo": 0
+    },
+    "walk_forward_purged": {
+      "n_splits": 5,
+      "initial_train_frac": 0.4,
+      "purge": "h",
+      "embargo": "h"
+    }
+  },
+  "models": [
+    {
+      "name": "ridge_fast_a1",
+      "features": [
+        0,
+        1,
+        2
+      ],
+      "kind": "ridge",
+      "params": {
+        "alpha": 1.0
+      }
+    },
+    {
+      "name": "ridge_all_a100",
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "kind": "ridge",
+      "params": {
+        "alpha": 100.0
+      }
+    },
+    {
+      "name": "ridge_all_a1e4",
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "kind": "ridge",
+      "params": {
+        "alpha": 10000.0
+      }
+    },
+    {
+      "name": "ridge_all_a1e6",
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "kind": "ridge",
+      "params": {
+        "alpha": 1000000.0
+      }
+    },
+    {
+      "name": "ridge_slow_a1e4",
+      "features": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "kind": "ridge",
+      "params": {
+        "alpha": 10000.0
+      }
+    },
+    {
+      "name": "gbm_shallow_all",
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "kind": "gbm",
+      "params": {
+        "max_bins": 32,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "max_depth": 2,
+        "max_iter": 100,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "name": "gbm_deep_all",
+      "features": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "kind": "gbm",
+      "params": {
+        "max_bins": 32,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "max_depth": 6,
+        "max_iter": 100,
+        "min_samples_leaf": 100,
+        "l2_regularization": 1.0
+      }
+    },
+    {
+      "name": "gbm_deep_slow",
+      "features": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "kind": "gbm",
+      "params": {
+        "max_bins": 32,
+        "learning_rate": 0.08,
+        "early_stopping": false,
+        "max_depth": 8,
+        "max_iter": 100,
+        "min_samples_leaf": 20,
+        "l2_regularization": 0.1
+      }
+    }
+  ],
+  "seeds": {
+    "selection": {
+      "start": 1000,
+      "count": 30
+    },
+    "truth": {
+      "start": 9000,
+      "count": 60
+    },
+    "sensitivity": {
+      "start": 1000,
+      "count": 20
+    },
+    "null": {
+      "start": 2000,
+      "count": 10
+    },
+    "injections": {
+      "start": 1000,
+      "count": 20
+    },
+    "pilot": {
+      "start": 100,
+      "count": 2
+    }
+  },
+  "primary_contrast": "h20_high: BQR(naive_kfold) - BQR(purged_kfold)",
+  "primary_estimand": "bottom_quartile_rate",
+  "decision_rule": {
+    "cell": "purge=h, embargo=h",
+    "within_pp_of_grid_min": 5,
+    "relative_reduction_vs_00": 0.5
+  },
+  "config_sha256": "5e7959b76e85c06799e6cda68b4ff6e2006288a3b7022b4abe236806a36cbf43",
+  "experiment_source_sha256": "2ae950d10fd85e55db5fe38709cd1282f7ebd7721917051251f60cf6a57b198c",
+  "experiment_modules": [
+    "src/cvlab/__init__.py",
+    "src/cvlab/generator.py",
+    "src/cvlab/models.py",
+    "src/cvlab/panel.py",
+    "src/cvlab/protocols.py",
+    "src/cvlab/metrics.py",
+    "src/cvlab/runner.py",
+    "src/cvlab/analysis.py",
+    "src/cvlab/extras.py",
+    "src/cvlab/realdata.py",
+    "src/cvlab/intervals.py",
+    "src/cvlab/plotting.py"
+  ]
+}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overlapping Labels, Inverted Rankings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  @page { size: 8.5in 13in; margin: 0; }
+  :root{
+    --ink:#11212A; --ink2:#2A3A42; --muted:#68716C;
+    --paper:#F7F4ED; --paper2:#EFEAE0; --rule:#D6CFC0;
+    --gold:#A67C3D; --naive:#A33A2E; --wf:#5C6670;
+    --purged:#2C5F8A; --cpcv:#2E6B54;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+    font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .page{width:8.5in;height:13in;padding:0;overflow:hidden;
+    display:flex;flex-direction:column}
+  .mono{font-family:'IBM Plex Mono',monospace;font-feature-settings:"tnum" 1}
+
+  .masthead{background:#0B1B24;color:var(--paper);padding:7.2mm 12mm 5.2mm;
+    display:grid;grid-template-columns:1fr auto;gap:7mm;align-items:start;
+    border-bottom:2px solid var(--gold)}
+  .masthead .kicker{color:var(--gold)}
+  .masthead h1{color:var(--paper);font-size:26.5pt}
+  .masthead .subtitle{color:#D8D2C4;max-width:184mm;font-size:9.0pt}
+  .masthead .meta{color:#C9B99A}
+  .masthead .meta b{color:var(--paper)}
+  .page-body{flex:1;display:flex;flex-direction:column;padding:4.2mm 12mm 5.5mm}
+  .kicker{font-size:6.5pt;letter-spacing:.17em;text-transform:uppercase;color:var(--gold);
+    font-weight:600;margin:0 0 1.9mm}
+  h1{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:29pt;line-height:1.0;
+    margin:0;letter-spacing:-.01em}
+  .subtitle{font-size:9.5pt;line-height:1.32;color:var(--ink2);margin:1.8mm 0 0;max-width:184mm}
+  .contribution{font-size:6.9pt;line-height:1.3;color:#D8D2C4;margin:1.4mm 0 0;
+    max-width:188mm}
+  .tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:5.9pt;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+    border:1px solid rgba(166,124,61,.55);padding:.55mm 1.4mm;margin-right:1.6mm;
+    vertical-align:.1mm}
+  .meta{text-align:right;font-size:6.1pt;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);line-height:1.6;padding-top:1mm;white-space:nowrap}
+  .meta b{color:var(--ink);font-weight:600}
+  .topline{height:1px;background:var(--rule);margin:3.6mm 0 4.2mm}
+
+  .hero{display:grid;grid-template-columns:1.45fr .85fr;gap:8mm;align-items:start}
+  .lede{font-size:9.5pt;line-height:1.38;color:var(--ink2);margin:0}
+  .lede p{margin:0 0 1.8mm}
+  .lede .drop{font-weight:600;color:var(--ink)}
+  .metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule)}
+  .metric{padding:2.1mm 2.0mm 2.0mm;border-right:1px solid var(--rule)}
+  .metric:nth-child(2n){border-right:0}
+  .metric:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+  .metric .n{font-family:'IBM Plex Mono',monospace;font-size:16.5pt;font-weight:500;
+    letter-spacing:-.04em;line-height:1;color:var(--ink)}
+  .metric .l{font-size:6.0pt;line-height:1.2;color:var(--muted);margin-top:1mm}
+  .metric .s{font-size:5.7pt;color:var(--gold);margin-top:.35mm}
+
+  figure{margin:0}
+  figure img{width:100%;display:block}
+  figcaption{font-size:6.2pt;line-height:1.26;color:var(--muted);margin-top:1.1mm}
+  figcaption b{color:var(--ink2);font-weight:600}
+  .flagship{margin-top:3.0mm}
+
+  .band{display:grid;grid-template-columns:.82fr 1.18fr;gap:8mm;
+    border-top:1px solid var(--rule);margin-top:3.2mm;padding-top:2.7mm}
+  .label{font-size:6.5pt;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);
+    font-weight:600;margin:0 0 1.8mm}
+  .body{font-size:8.0pt;line-height:1.32;color:var(--ink2)}
+  .body p{margin:0 0 1.1mm}
+  .body b{color:var(--ink);font-weight:600}
+  .facts{list-style:none;margin:0;padding:0}
+  .facts li{position:relative;padding-left:3mm;margin-bottom:1.3mm}
+  .facts li:before{content:"—";position:absolute;left:0;color:var(--gold)}
+
+  .timeline{margin-top:2.4mm}
+  .timeline svg{width:100%;display:block}
+
+  .findings{counter-reset:f}
+  .finding{display:grid;grid-template-columns:4.3mm 1fr;gap:1.5mm;margin-bottom:2.0mm}
+  .finding:before{counter-increment:f;content:counter(f);font-family:'IBM Plex Mono',monospace;
+    font-size:6.3pt;color:var(--paper);background:var(--ink);width:3.9mm;height:3.9mm;
+    border-radius:50%;display:flex;align-items:center;justify-content:center;margin-top:.1mm}
+  .finding p{margin:0;font-size:7.8pt;line-height:1.3}
+  .finding .h{font-weight:600;color:var(--ink)}
+
+  .bottom{display:grid;grid-template-columns:.98fr 1.02fr;gap:9mm;
+    border-top:1px solid var(--rule);margin-top:3.2mm;padding-top:2.5mm}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s;
+    display:grid;grid-template-columns:1fr 1fr;column-gap:4.8mm;row-gap:2.6mm}
+  .steps li{position:relative;padding-left:5mm;font-size:7.6pt;line-height:1.28}
+  .steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:.05mm;
+    font-family:'IBM Plex Mono',monospace;font-size:6.1pt;color:var(--gold);
+    border:1px solid var(--rule);width:3.5mm;height:3.5mm;border-radius:50%;
+    display:flex;align-items:center;justify-content:center}
+  .steps b{color:var(--ink);font-weight:600}
+  .scope{font-size:6.65pt;line-height:1.28;color:var(--muted);margin:0 0 1.4mm}
+  .scope b{color:var(--ink2);font-weight:600}
+  .why{font-size:6.95pt;line-height:1.3;color:var(--ink2);margin:0}
+  .why b{color:var(--ink);font-weight:600}
+
+  .evidence-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border-top:1px solid var(--rule);margin-top:3.2mm;padding-top:2.0mm}
+  .ev{padding:0 3mm;border-right:1px solid var(--rule)}
+  .ev:first-child{padding-left:0}
+  .ev:last-child{border-right:0;padding-right:0}
+  .ev .k{font-family:'IBM Plex Mono',monospace;font-size:13pt;font-weight:500;
+    letter-spacing:-.03em;line-height:1;color:var(--ink)}
+  .ev .v{display:block;font-size:6.25pt;color:var(--ink2);font-weight:600;margin-top:.6mm}
+  .ev .d{display:block;font-size:5.75pt;color:var(--muted);line-height:1.25;margin-top:.3mm}
+
+  .colophon{background:#0B1B24;color:#D8D2C4;padding:4.4mm 12mm 4.0mm;
+    display:grid;grid-template-columns:1.45fr .55fr;gap:9mm;align-items:start;
+    border-top:2px solid var(--gold)}
+  .colophon .kicker{color:var(--gold);margin-bottom:1.3mm}
+  .colophon p{margin:0;font-size:6.85pt;line-height:1.36;max-width:132mm}
+  .colophon b{color:var(--paper);font-weight:600}
+  .colophon .links{text-align:right;font-size:5.85pt;line-height:1.62;color:#C9B99A}
+  .colophon .links .mono{color:#EDE6D7}
+  .colophon .author{display:block;margin-top:1.3mm;font-size:5.5pt;letter-spacing:.1em;
+    text-transform:uppercase;color:#98A19B}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div>
+      <p class="kicker">Decision Reliability for Financial ML &nbsp;·&nbsp; Validation Design</p>
+      <h1>Overlapping Labels,<br>Inverted Rankings</h1>
+      <p class="subtitle">A controlled benchmark of how validation geometry decides which
+      financial ML model reaches production — measured against independent truth.</p>
+      <p class="contribution"><span class="tag">Contribution</span>a decision-level protocol
+      metric (BQR), an independent-truth benchmark, and a geometry-first validation rule —
+      released as a reproducible synthetic benchmark and auditable real-data check for
+      model-risk and validation research.</p>
+    </div>
+    <div class="meta">
+      <div><b>Research note</b></div>
+      <div>December 2026</div>
+      <div>Synthetic + ETF evidence</div>
+      <div>Pre-registered design</div>
+    </div>
+  </header>
+
+  <div class="page-body">
+
+  <section class="hero">
+    <div class="lede">
+      <p><span class="drop">A validation protocol can have modest average bias and still select the worst candidate.</span>
+      Financial labels are <i>h</i>-day forward returns: at <i>h</i>&nbsp;=&nbsp;20, adjacent labels share
+      19 of 20 return days. A shuffled <i>k</i>-fold trains on most of the test label. The distinctive
+      failure is not score inflation alone; it is <b>rank reversal</b> — the wrong model in production.</p>
+      <p>Across four regimes built on the same 30 selection and 60 truth seeds,
+      the naive split selected a bottom-quartile model in every persistent-nuisance
+      path; purged <i>k</i>-fold, CPCV, and walk-forward selected none. With fast
+      nuisance features the reversal disappears.</p>
+    </div>
+    <div class="metrics">
+      <div class="metric"><div class="n">100%</div><div class="l">naive <i>k</i>-fold picked the leak-prone model</div><div class="s">h&nbsp;=&nbsp;20, persistent</div></div>
+      <div class="metric"><div class="n">0%</div><div class="l">purged, CPCV, walk-forward</div><div class="s">same paths</div></div>
+      <div class="metric"><div class="n">−0.50</div><div class="l">Kendall&nbsp;τ, naive CV vs truth</div><div class="s">rank inversion</div></div>
+      <div class="metric"><div class="n">60</div><div class="l">truth seeds, same across regimes</div><div class="s">disjoint from selection</div></div>
+    </div>
+  </section>
+
+  <figure class="flagship">
+    <img src="assets/bqr_2x2.png" alt="Bottom-quartile selection rate by protocol and regime">
+    <figcaption><b>Rank reversal by protocol.</b> Bottom-quartile selection rate (BQR) on 30
+    paths per regime; bars are Wilson 95% intervals. Dashed line: 0.25, the rate of a random
+    choice among eight models. The fast-nuisance rows are the negative control.</figcaption>
+  </figure>
+
+  <section class="band">
+    <div>
+      <p class="label">The test</p>
+      <ul class="facts body">
+        <li>2×2: <i>h</i>&nbsp;∈&nbsp;{5,&nbsp;20} × nuisance persistence {0.20,&nbsp;0.99}.</li>
+        <li>8 fixed ridge/GBM candidates; 4 headline protocols; 30 selection + 60 truth paths per regime, with seeds shared across regimes.</li>
+        <li>Real: 30 ETFs, 4,006 days, 10 point-in-time features; 2022–2024 holdout.</li>
+      </ul>
+      <div class="timeline">
+        <svg viewBox="0 0 268 44" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="18" width="126" height="9" fill="#D9D2C3"/>
+          <rect x="126" y="18" width="24" height="9" fill="#A67C3D" opacity=".55"/>
+          <rect x="150" y="18" width="56" height="9" fill="#A33A2E" opacity=".82"/>
+          <rect x="206" y="18" width="38" height="9" fill="#A67C3D" opacity=".55"/>
+          <text x="0" y="13" font-family="Inter,sans-serif" font-size="6.3" fill="#68716C" letter-spacing=".25">TRAIN</text>
+          <text x="126" y="13" font-family="Inter,sans-serif" font-size="6.3" fill="#A67C3D" letter-spacing=".25">PURGE</text>
+          <text x="152" y="13" font-family="Inter,sans-serif" font-size="6.3" fill="#A33A2E" letter-spacing=".25">TEST</text>
+          <text x="206" y="13" font-family="Inter,sans-serif" font-size="6.3" fill="#A67C3D" letter-spacing=".25">EMBARGO</text>
+          <text x="0" y="39" font-family="'IBM Plex Mono',monospace" font-size="6.1" fill="#2A3A42">y_t = r_(t+1) + … + r_(t+h)</text>
+          <text x="126" y="39" font-family="Inter,sans-serif" font-size="5.7" fill="#68716C">no training label may overlap the test window</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="findings">
+      <p class="label">What the evidence shows</p>
+      <div class="finding"><p><span class="h">The ranking inverts.</span> In the <i>h</i>&nbsp;=&nbsp;20 stress case, naive <i>k</i>-fold selected the leak-prone <span class="mono">gbm_deep_slow</span> 30/30; it is truly bottom-quartile (BQR 100%; Wilson 88.6–100%); τ = −0.50; selected bias +0.22&nbsp;IC (mean +0.06). Purged/CPCV/walk-forward: 0/30; τ ≈ +0.65; bias +0.004…+0.006.</p></div>
+      <div class="finding"><p><span class="h">It is the interaction, not CV.</span> With fast nuisance features the naive BQR falls to 0/30. Whole-day shuffling reproduces the leak (100%); the naive CV gap rises +0.09 → +0.23 with GBM capacity while holdout stays ≈0.</p></div>
+      <div class="finding"><p><span class="h">The geometry is the lever.</span> Row/day shuffling leaks 0.22&nbsp;IC under zero signal and picks the worst model 30/30; a contiguous blocked split leaks 0.005 at <i>purge</i>&nbsp;=&nbsp;0 and 0.001 at <i>purge</i>&nbsp;=&nbsp;<i>h</i>, and picks no bottom-quartile model. The BQR grid is flat; the null p95 is 0.233 vs 0.016.</p></div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div>
+      <p class="label">The practical rule</p>
+      <ol class="steps">
+        <li><b>Hold out contiguous blocks.</b> Never shuffle rows or days.</li>
+        <li><b>If you purge or embargo, <i>h</i> is a conservative default;</b> the exact size is not identified.</li>
+        <li><b>Null-calibrate for absolute inflation, not rank reversal.</b> Pair it with the BQR check.</li>
+        <li><b>Report rank stability</b> and keep a chronological holdout.</li>
+      </ol>
+    </div>
+    <div>
+      <p class="scope"><b>What this does not establish.</b> The synthetic DGP is a stress test, not a
+      base rate: its slow nuisance features are pure noise and asset-identifying, so the synthetic
+      failure rate is an upper bound. The 100% is one candidate's selection
+      frequency, not a zoo-wide rate; removing it still selects the second-worst
+      model 30/30. Real ranks: h5 naive 8/8, honest 1/8; h20 naive 5/8, WF/purged 3/8, CPCV 7/8 (bottom quartile). The real ranking is not the synthetic one. One survivor-selected path, not a population estimate. IC is not net-of-cost P&amp;L; adjacent models
+      are not always cleanly separated; the exact sizing rule is not identified once blocks are
+      contiguous.</p>
+      <p class="why"><b>Why it matters.</b> For model-risk review and validation design, not just
+      model tuning. A protocol can be anti-correlated with truth under a common split; the score
+      alone hides the decision risk. The mechanism is not ETF-specific: any <i>h</i>-step
+      overlapping label creates the same train/test dependence.</p>
+    </div>
+  </section>
+
+  <section class="evidence-strip">
+    <div class="ev"><div class="k">60</div><div class="v">truth seeds</div><div class="d">same 60 across 4 regimes; disjoint from selection</div></div>
+    <div class="ev"><div class="k">30</div><div class="v">selection seeds</div><div class="d">same 30 across 4 regimes; 8-model zoo</div></div>
+    <div class="ev"><div class="k">30</div><div class="v">ETFs · 4,006 days</div><div class="d">10 point-in-time features; one 2022–24 holdout</div></div>
+    <div class="ev"><div class="k">29</div><div class="v">tests · frozen config</div><div class="d">pre-registered design; holdout never used for selection</div></div>
+  </section>
+
+  </div>
+
+  <section class="colophon">
+    <div>
+      <p class="kicker">Open research artifact</p>
+      <p><b>Separable and auditable.</b> The generator, splitter suite, null-calibration
+      harness, and ETF panel can be reused independently. Pre-registration, frozen config,
+      and 29 tests make the synthetic benchmark rebuildable; the real panel is pinned by
+      SHA256.</p>
+    </div>
+    <div class="links">
+      <div class="mono">docs/00_preregistration.md</div>
+      <div class="mono">results/summary/</div>
+      <div class="mono">notebook/protocol_benchmark.ipynb</div>
+      <span class="author">K. I. L. Talingting · 2026</span>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

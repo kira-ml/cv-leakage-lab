@@ -1,0 +1,34 @@
+{
+  "seed": 9001,
+  "regime": {
+    "horizon": 20,
+    "nuisance_persistence": 0.2,
+    "signal_scale": 0.001,
+    "n_days": 3000,
+    "n_assets": 80,
+    "dev_end": 1780,
+    "holdout_start": 1800,
+    "holdout_days": [
+      1800,
+      2979
+    ],
+    "same_day_alpha_ic_dev": 0.040198236929208486,
+    "label_autocorr": {
+      "1": 0.9549573091546854,
+      "10": 0.5411835624448637,
+      "20": 0.07679852019067852,
+      "40": 0.032912654602214014
+    }
+  },
+  "holdout_ic": {
+    "ridge_fast_a1": 0.027160818295231516,
+    "ridge_all_a100": 0.025774650965060753,
+    "ridge_all_a1e4": 0.02576237415274103,
+    "ridge_all_a1e6": 0.02572455044617671,
+    "ridge_slow_a1e4": -0.004689086748194236,
+    "gbm_shallow_all": 0.023202612651265577,
+    "gbm_deep_all": 0.01740957273514665,
+    "gbm_deep_slow": -0.0027444621877189255
+  },
+  "elapsed_sec": 42.314444900001035
+}

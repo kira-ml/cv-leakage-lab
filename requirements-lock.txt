@@ -1,0 +1,17 @@
+# Tested environment for the committed results (Windows, Python 3.10.0).
+# This is a record of the versions used, not a universal lock: create a fresh
+# virtual environment and install these pins if exact reproduction is required.
+numpy==1.26.4
+pandas==2.3.0
+scipy==1.15.3
+scikit-learn==1.7.2
+joblib==1.5.2
+matplotlib==3.10.7
+pyarrow==21.0.0
+yfinance==1.7.0
+pytest==9.1.1
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==6.29.5
+playwright==1.65.2
+pymupdf==1.28.2
