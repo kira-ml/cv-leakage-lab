@@ -158,8 +158,9 @@ This is recorded rather than hidden.
 
 ## 5. Release decision
 
-**PASS for a private decision-reliability review; publication remains
-postponed.** The one-pager, technical note, positioning note, README, and
-notebook are consistent with the committed results. The repository is private.
-A public release requires a fresh tag after this audit and the owner's explicit
-decision; no claim of real-data population reproducibility is made.
+**Provisional PASS for a private decision-reliability review; publication
+remains postponed pending the independent red-team and verifier reports.** The
+one-pager, technical note, positioning note, README, and notebook are consistent
+with the committed results. The repository is private. A public release requires
+a fresh tag after this audit and the owner's explicit decision; no claim of
+real-data population reproducibility is made.

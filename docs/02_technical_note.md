@@ -396,8 +396,10 @@ already zero, so there is no failure to reduce.
 This is a substantive result, not a null one. In the signal case the row-wise
 shuffle (naive k-fold) leaks 0.218 IC and selects the worst model 30/30; the
 whole-day shuffle does the same; the contiguous blocked split leaks 0.005 IC at
-`purge = 0` and selects no bottom-quartile model even there. The binding
-constraint is **fold geometry**. Purge and embargo are second-order guards: they lower the leaky
+`purge = 0` and selects no bottom-quartile model even there. With 20 seeds per
+cell, the Wilson upper bound for a 0/20 cell is about 16%; "picks none" is a
+point estimate, not proof of zero risk. The binding constraint is **fold
+geometry**. Purge and embargo are second-order guards: they lower the leaky
 model's level at `purge = h`, but the selected-model bias does not move and the
 grid is not monotone. A practitioner who keeps the row/day shuffle cannot be
 rescued by purge length; one who fixes the geometry is already protected. The
@@ -664,7 +666,8 @@ sizing prescription stops being identified.
 ## 6. Reproduction
 
 ```bash
-pip install -e .
+pip install -r requirements-lock.txt
+pip install -e . --no-deps
 python -m pytest -q
 
 python scripts/run_truth.py --seeds 60 --start 9000 --n-jobs 4
@@ -674,19 +677,24 @@ python scripts/run_sensitivity.py --regime h5_high --seeds 20 --n-jobs 4
 python scripts/run_null.py --regime h20_high --seeds 10 --n-jobs 4
 python scripts/run_null.py --regime h5_high --seeds 10 --n-jobs 4
 python scripts/run_injections.py --seeds 20 --n-jobs 4
-python scripts/run_injections.py --seeds 10 --null --n-jobs 4
-python scripts/run_real.py --horizon 20
-python scripts/run_real.py --horizon 5
+python scripts/run_injections.py --seeds 10 --start 2000 --null --n-jobs 4
+python scripts/run_real.py --horizon 20 --null-shuffles 20
+python scripts/run_real.py --horizon 5 --null-shuffles 20
 
-python scripts/analyze_main.py
+python scripts/analyze_main.py --protocols naive_kfold,naive_day_kfold,walk_forward,walk_forward_purged,purged_kfold,cpcv
 python scripts/analyze_sensitivity.py --regime h20_high
 python scripts/analyze_sensitivity.py --regime h5_high
 python scripts/analyze_null.py
 python scripts/analyze_injections.py
 python scripts/analyze_real.py
+python scripts/analyze_ties.py
+python scripts/analyze_robustness.py
 python scripts/make_figures.py
 python scripts/make_tables.py
+python scripts/make_claims.py
 python scripts/verify_results.py
+python summary/build_one_pager.py
+python scripts/audit_one_pager.py
 ```
 
 The frozen config is `configs/main.json`; the pre-registration is

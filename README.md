@@ -41,6 +41,11 @@ negative sizing result (once blocks are contiguous, BQR is flat and the
 calibration detects absolute inflation, not rank reversal; a real single-sample
 h5/h20 check; and a reproducible harness with 29 tests and clean-clone CI.
 
+Readers who already accept that shuffled CV leaks should focus on the
+decision-level size of the failure, the BQR-versus-bottom-half distinction, and
+the negative sizing result. The project is a benchmark and diagnostic, not a
+new splitter.
+
 ## What this measures
 
 The project separates two failures that are usually conflated:

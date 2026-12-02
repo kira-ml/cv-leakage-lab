@@ -137,3 +137,16 @@ A validation review can use the benchmark as a template:
 - Bergmeir, C., Hyndman, R. J., & Koo, B. (2018). A note on the validity of
   cross-validation for evaluating autoregressive time series prediction.
   *Computational Statistics & Data Analysis*, 120.
+
+## 8. What would change the conclusion
+
+- An independent real sample with a stable protocol ranking, rather than one
+  survivor-selected path.
+- A DGP in which the leak-prone candidate is not bottom-quartile, which would
+  make the 100% BQR a zoo artifact rather than a mechanism result.
+- A protocol with zero BQR but materially high bottom-half or worst-model rates,
+  which would show that BQR alone is insufficient.
+- A monotone sizing curve with an identified `h`, which would reverse the
+  negative sizing result.
+- A model zoo in which the naive selection is not concentrated in one candidate,
+  which would change the candidate-specific caveat.
