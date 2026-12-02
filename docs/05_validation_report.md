@@ -5,8 +5,8 @@
 **Artifacts:** `summary/one_pager.pdf` (612 × 936 pt, one page),
 `results/summary/*.json`, `notebook/protocol_benchmark.ipynb`.
 **Status:** private review copy; publication postponed pending this
-decision-reliability audit. The tag `v0.1.0` is not publicly visible while the
-repository is private.
+decision-reliability audit. No release tag is present; a fresh tag will be
+created only after the owner approves a public release.
 
 ## 1. Claim audit
 
