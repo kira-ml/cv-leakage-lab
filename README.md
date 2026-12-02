@@ -67,7 +67,7 @@ estimate; the technical note reports the full caveat.
 |---|---|---|
 | Naive k-fold can select a truly bottom-quartile model when nuisance features are persistent | 30/30 paths in `h20_high` and `h5_high`; 0/30 in the fast-nuisance controls; removing the leak-prone candidate still selects the second-worst model 30/30 | Observed, synthetic |
 | Optimism and rank reversal are distinct failures | Naive selected-model bias +0.218 IC and τ −0.50 at `h20_high`; honest protocols +0.004–0.006 IC and τ +0.64–0.65 | Observed, synthetic |
-| The channel is temporal label overlap × persistence × capacity | Whole-day ablation 30/30; fast control 0/30; naive CV gap +0.088 → +0.229 as GBM depth rises | Observed / derived, synthetic |
+| The channel is temporal label overlap × persistence × capacity | Whole-day ablation 30/30; fast control 0/30; naive CV gap +0.088 → +0.229 as GBM capacity rises (depth and leaf size vary together) | Observed / derived, synthetic |
 | The leak-prone model's naive CV is entirely leakage on the stress path | Zero-signal null mean 0.220 (p95 0.233) vs 0.218 in the synthetic signal case, for the same model | Observed, synthetic |
 | Purge/embargo sizing | 16-cell grid: BQR 0 everywhere; leaky-model optimism 0.0048 → 0.0009 at `(20,20)`, paired +0.0039 [0.0020, 0.0057]; selected bias flat; curve not monotone; decision rule not supported | Observed, synthetic |
 | Real ETF external check | `h=5`: naive rank 8/8, all honest 1/8; `h=20`: naive 5/8, walk-forward/purged 3/8, CPCV 7/8 (bottom quartile); label-shuffle null 0.125/0.264 | Observed, real single sample; h5 supports, h20 mixed |
@@ -81,7 +81,13 @@ results are in `requirements-lock.txt`.
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 # POSIX:   source .venv/bin/activate
-pip install -e ".[dev,docs]"
+
+# exact tested environment (recommended for exact reproduction)
+pip install -r requirements-lock.txt
+pip install -e . --no-deps
+# or, for a compatible fresh environment:
+# pip install -e ".[dev,docs]"
+
 python -m playwright install chromium   # only needed to rebuild the one-pager
 python -m pytest -q
 

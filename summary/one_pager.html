@@ -181,7 +181,7 @@
       <ul class="facts body">
         <li>2×2: <i>h</i>&nbsp;∈&nbsp;{5,&nbsp;20} × nuisance persistence {0.20,&nbsp;0.99}.</li>
         <li>8 fixed ridge/GBM candidates; 4 headline protocols; 30 selection + 60 truth paths per regime, with seeds shared across regimes.</li>
-        <li>Real: 30 ETFs, 4,006 days, 10 point-in-time features; 2022–2024 holdout.</li>
+        <li>Real: 30 ETFs, ~4,000 days, 10 point-in-time features; 2022–2024 holdout.</li>
       </ul>
       <div class="timeline">
         <svg viewBox="0 0 268 44" xmlns="http://www.w3.org/2000/svg">
@@ -203,7 +203,7 @@
       <p class="label">What the evidence shows</p>
       <div class="finding"><p><span class="h">The ranking inverts.</span> In the <i>h</i>&nbsp;=&nbsp;20 stress case, naive <i>k</i>-fold selected the leak-prone <span class="mono">gbm_deep_slow</span> 30/30; it is truly bottom-quartile (BQR 100%; Wilson 88.6–100%); τ = −0.50; selected bias +0.22&nbsp;IC (mean +0.06). Purged/CPCV/walk-forward: 0/30; τ ≈ +0.65; bias +0.004…+0.006.</p></div>
       <div class="finding"><p><span class="h">It is the interaction, not CV.</span> With fast nuisance features the naive BQR falls to 0/30. Whole-day shuffling reproduces the leak (100%); the naive CV gap rises +0.09 → +0.23 with GBM capacity while holdout stays ≈0.</p></div>
-      <div class="finding"><p><span class="h">The geometry is the lever.</span> Row/day shuffling leaks 0.22&nbsp;IC under zero signal and picks the worst model 30/30; a contiguous blocked split leaks 0.005 at <i>purge</i>&nbsp;=&nbsp;0 and 0.001 at <i>purge</i>&nbsp;=&nbsp;<i>h</i>, and picks no bottom-quartile model. The BQR grid is flat; the null p95 is 0.233 vs 0.016.</p></div>
+      <div class="finding"><p><span class="h">The geometry is the lever.</span> Row/day shuffling leaks 0.22&nbsp;IC at zero signal; in the signal case it picks the worst model 30/30. A contiguous blocked split leaks 0.005 at <i>purge</i>&nbsp;=&nbsp;0 and 0.001 at <i>purge</i>&nbsp;=&nbsp;<i>h</i>, and picks 0/20. The BQR grid is flat; the null p95 is 0.233 vs 0.016.</p></div>
     </div>
   </section>
 
@@ -235,7 +235,7 @@
   <section class="evidence-strip">
     <div class="ev"><div class="k">60</div><div class="v">truth seeds</div><div class="d">same 60 across 4 regimes; disjoint from selection</div></div>
     <div class="ev"><div class="k">30</div><div class="v">selection seeds</div><div class="d">same 30 across 4 regimes; 8-model zoo</div></div>
-    <div class="ev"><div class="k">30</div><div class="v">ETFs · 4,006 days</div><div class="d">10 point-in-time features; one 2022–24 holdout</div></div>
+    <div class="ev"><div class="k">30</div><div class="v">ETFs · ~4,000 days</div><div class="d">10 point-in-time features; one 2022–24 holdout</div></div>
     <div class="ev"><div class="k">29</div><div class="v">tests · frozen config</div><div class="d">pre-registered design; holdout never used for selection</div></div>
   </section>
 

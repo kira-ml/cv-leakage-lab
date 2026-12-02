@@ -19,7 +19,7 @@
 | 6 | Same pattern at `h = 5` | naive 30/30; honest 0/30; τ 0.80–0.82 | Observed, synthetic | PASS |
 | 7 | Fast-nuisance control 0/30 | `h20_low`, `h5_low` BQR 0/30 | Observed, synthetic | PASS |
 | 8 | Whole-day shuffle reproduces the leak (100%) | `naive_day_kfold` 30/30, τ −0.45 | Observed, synthetic | PASS |
-| 9 | Naive CV gap +0.09 → +0.23 with GBM depth; holdout ≈0 | capacity table +0.088, +0.168, +0.229; holdout −0.010, −0.011, −0.008 | Observed, synthetic | PASS |
+| 9 | Naive CV gap +0.09 → +0.23 with GBM capacity; holdout ≈0 | capacity table +0.088, +0.168, +0.229; holdout −0.010, −0.011, −0.008 | Observed, synthetic | PASS |
 | 10 | Contiguous blocked split leaks 0.005 at `purge = 0`, 0.001 at `purge = h`; no BQR | sensitivity `(0,0)` +0.0048, `(20,20)` +0.0009; BQR 0/20 | Observed, synthetic | PASS |
 | 11 | BQR grid flat; null floor 0.233 vs 0.016 | sensitivity 0/20 every cell; null p95 0.233 vs 0.016 | Observed, synthetic | PASS |
 | 12 | 60 truth seeds and 30 selection seeds, shared across four regimes | seed files: 30/60 per regime; same seed ranges | Design fact | PASS |
@@ -49,7 +49,13 @@ sizing rule, or that the real model ranking matches the synthetic one.
 - "GBM depth" is corrected to "GBM capacity" because depth and leaf size vary
   together.
 - The source hash now covers all 12 experiment modules, including `extras.py`,
-  `realdata.py`, `intervals.py`, and `plotting.py`.
+  `realdata.py`, `intervals.py`, and `plotting.py`, and normalizes CRLF to LF.
+  `.gitattributes` enforces LF; a clean GitHub clone passes the hash check.
+- The “0.22 IC under zero signal and picks the worst model 30/30” sentence was
+  split: the 0.22 is the zero-signal null; the 30/30 is the signal-case BQR.
+- The one-pager now says “GBM capacity” where depth and leaf size vary together.
+- The README offers the exact `requirements-lock.txt` install path before the
+  compatible-range install.
 
 ## 2. Verification record
 
@@ -58,7 +64,9 @@ sizing rule, or that the real model ranking matches the synthetic one.
 | Unit tests | `python -m pytest -q` | 29 passed |
 | Frozen hashes | `python scripts/verify_results.py` | config `5e7959…`; source `47b887…` (12 modules, LF-normalized) |
 | Clean-venv install + tests | fresh venv, `pip install -e ".[dev,docs]"`, `pytest` | 29 passed (pytest 9.1.1; 9.2.0 is excluded because it crashes on Python 3.10) |
-| GitHub Actions | `.github/workflows/tests.yml` | success on code commit `9d414a9`; docs/badge commits also passed |
+| GitHub Actions | `.github/workflows/tests.yml` | success on code commits `9d414a9`, `840106b`, `a60179d`; verifies results on every push |
+| Clean GitHub clone | `git clone …`; `verify_results.py`; `pytest` | 0 failures; 29 passed |
+| Source-hash line endings | CRLF-normalized hash; `.gitattributes` LF | Windows worktree and clean LF clone match |
 | Integrity checks | `python scripts/verify_results.py` | 0 failures |
 | One-pager audit | `python scripts/audit_one_pager.py` | 0 failures |
 | PDF geometry | PyMuPDF | 1 page, 612 × 936 pt, bottom margin 9.02 pt |

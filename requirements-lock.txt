@@ -1,6 +1,6 @@
-# Tested environment for the committed results (Windows, Python 3.10.0).
-# This is a record of the versions used, not a universal lock: create a fresh
-# virtual environment and install these pins if exact reproduction is required.
+# Direct pins for the tested Windows / Python 3.10.0 environment.  Use these
+# for exact reproduction; `pyproject.toml` keeps compatible version ranges for
+# a fresh install on other platforms.
 numpy==1.26.4
 pandas==2.3.0
 scipy==1.15.3

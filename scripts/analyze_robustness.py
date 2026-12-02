@@ -110,12 +110,18 @@ def main() -> None:
         print(
             regime,
             {
-                p: round(v["bottom_quartile_rate"], 3)
+                p: (
+                    round(v["bottom_quartile_rate"], 3),
+                    round(v["bottom_quartile_rate_fixed25"], 3),
+                )
                 for p, v in out["protocols"].items()
             },
-            "LOO",
+            "LOO (strict, fixed25)",
             {
-                p: round(v["bottom_quartile_rate"], 3)
+                p: (
+                    round(v["bottom_quartile_rate"], 3),
+                    round(v["bottom_quartile_rate_fixed25"], 3),
+                )
                 for p, v in loo_out["protocols"].items()
             },
         )

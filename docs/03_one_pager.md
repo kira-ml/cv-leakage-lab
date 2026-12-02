@@ -36,7 +36,8 @@ features the reversal disappears.
 - 2×2 design: `h ∈ {5, 20}` × nuisance persistence `{0.20, 0.99}`.
 - 8 fixed ridge/GBM candidates; 4 headline protocols; 30 selection + 60 truth
   paths per regime, with seeds shared across regimes.
-- Real: 30 ETFs, 4,006 days, 10 point-in-time features; 2022–2024 holdout.
+- Real: 30 ETFs, 4,006 days (`h20`; 4,021 for `h5`), 10 point-in-time
+  features; 2022–2024 holdout.
 
 ### What the evidence shows
 
@@ -47,10 +48,10 @@ features the reversal disappears.
 2. **It is the interaction, not CV.** With fast nuisance features the naive BQR
    falls to 0/30. Whole-day shuffling reproduces the leak (100%); the naive CV
    gap rises +0.09 → +0.23 with GBM capacity while holdout stays ≈ 0.
-3. **The geometry is the lever.** Row/day shuffling leaks 0.22 IC under zero
-   signal and picks the worst model 30/30; a contiguous blocked split leaks
-   0.005 at `purge = 0` and 0.001 at `purge = h`, and picks no bottom-quartile
-   model. The BQR grid is flat; the null p95 is 0.233 vs 0.016.
+3. **The geometry is the lever.** Row/day shuffling leaks 0.22 IC at zero
+   signal; in the signal case it picks the worst model 30/30. A contiguous
+   blocked split leaks 0.005 at `purge = 0` and 0.001 at `purge = h`, and picks
+   0/20. The BQR grid is flat; the null p95 is 0.233 vs 0.016.
 
 ### The practical rule
 

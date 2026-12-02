@@ -6,7 +6,7 @@
 - `synthetic/sensitivity/` — purge/embargo grid (`h20_high`, `h5_high`).
 - `synthetic/null/` — zero-signal calibration (`h20_high`, `h5_high`).
 - `synthetic/injections/` — preprocessing leak injections.
-- `synthetic/capacity/` — GBM depth dose-response check.
+- `synthetic/capacity/` — GBM capacity dose-response check (depth and leaf size vary together).
 - `real/h20/`, `real/h5/` — corrected real ETF runs, including development CV,
   null calibration, injections, and the untouched holdout.
 - `summary/` — aggregates, tables, figures, and claim JSON built from the above.
