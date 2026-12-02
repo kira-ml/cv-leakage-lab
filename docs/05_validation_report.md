@@ -4,9 +4,9 @@
 **Repository:** https://github.com/kira-ml/cv-leakage-lab (private during review)
 **Artifacts:** `summary/one_pager.pdf` (612 × 936 pt, one page),
 `results/summary/*.json`, `notebook/protocol_benchmark.ipynb`.
-**Status:** GO for public presentation as a controlled stress test and
-diagnostic harness. The repository remains private until the owner makes the
-release switch; no release tag is present.
+**Status:** published at https://github.com/kira-ml/cv-leakage-lab
+(tag `v0.1.0`) as a validated controlled stress test and diagnostic harness.
+It is not a reliability benchmark or a new validation method.
 
 ## 1. Claim audit
 
@@ -170,9 +170,8 @@ This is recorded rather than hidden.
 
 ## 5. Release decision
 
-**GO for public presentation as a controlled stress test and diagnostic
-harness.** The one-pager, technical note, positioning note, README, and notebook
-are consistent with the committed results. The project is not a reliability
-benchmark or a new validation method. The repository remains private until the
-owner makes the release switch; before posting, make it public and create a
-fresh tag. No research changes are required.
+**GO — published as a controlled stress test and diagnostic harness.** The
+one-pager, technical note, positioning note, README, and notebook are consistent
+with the committed results. The project is not a reliability benchmark or a new
+validation method. The repository is public with tag `v0.1.0`; no claim of
+real-data population reproducibility is made.

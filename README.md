@@ -13,9 +13,8 @@
   check; the claims are bounded accordingly.
 - **Data:** synthetic generator (no external data); 30 currently listed US ETFs
   from Yahoo Finance for the external check. Survivor-selected; disclosed.
-- **Status:** GO for public presentation as a controlled stress test and
-  diagnostic harness. The repository remains private until the owner makes the
-  release switch; describe it as a stress test, not a benchmark or a new method.
+- **Status:** published as a validated controlled stress test and diagnostic
+  harness (tag `v0.1.0`); not a benchmark or a new method.
 
 ## Research focus: Decision Reliability for Financial ML
 
