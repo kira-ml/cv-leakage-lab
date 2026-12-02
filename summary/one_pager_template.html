@@ -132,11 +132,11 @@
     <div>
       <p class="kicker">Decision Reliability for Financial ML &nbsp;·&nbsp; Validation Design</p>
       <h1>Overlapping Labels,<br>Inverted Rankings</h1>
-      <p class="subtitle">A controlled benchmark of how validation geometry decides which
+      <p class="subtitle">A controlled stress test of how validation geometry decides which
       financial ML model reaches production — measured against independent truth.</p>
       <p class="contribution"><span class="tag">Contribution</span>a decision-level protocol
-      metric (BQR), an independent-truth benchmark, and a controlled test of the standard
-      geometry-first rule — released as a reproducible decision-reliability benchmark for
+      metric (BQR), an independent-truth stress test, and a controlled test of the standard
+      geometry-first rule — released as a reproducible decision-reliability stress test for
       model-risk and validation research.</p>
     </div>
     <div class="meta">
@@ -201,9 +201,9 @@
 
     <div class="findings">
       <p class="label">What the evidence shows</p>
-      <div class="finding"><p><span class="h">The ranking inverts.</span> In the <i>h</i>&nbsp;=&nbsp;20 stress case, naive <i>k</i>-fold selected the leak-prone <span class="mono">gbm_deep_slow</span> 30/30; it is truly bottom-quartile (BQR 100%; Wilson 88.6–100%); τ = −0.50; selected bias +0.22&nbsp;IC (mean +0.06). Purged/CPCV/walk-forward: 0/30; τ ≈ +0.65; bias +0.004…+0.006.</p></div>
+      <div class="finding"><p><span class="h">The ranking inverts.</span> In the <i>h</i>&nbsp;=&nbsp;20 stress case, naive <i>k</i>-fold selected the leak-prone <span class="mono">gbm_deep_slow</span> 30/30; it is bottom-quartile (BQR 100%; Wilson 88.6–100%); τ = −0.50; selected bias +0.22&nbsp;IC (mean +0.06). Purged/CPCV/walk-forward: 0/30; τ ≈ +0.65; bias +0.004…+0.006.</p></div>
       <div class="finding"><p><span class="h">It is the interaction, not CV.</span> With fast nuisance features the naive BQR falls to 0/30. Whole-day shuffling reproduces the leak (100%); the naive CV gap rises +0.09 → +0.23 with GBM capacity while holdout stays ≈0.</p></div>
-      <div class="finding"><p><span class="h">The geometry is the lever.</span> Row/day shuffling leaks 0.22&nbsp;IC at zero signal; in the signal case it picks the worst model 30/30. A contiguous blocked split leaks {{SENS_LEAKY_00}} at <i>purge</i>&nbsp;=&nbsp;0 and {{SENS_LEAKY_HH}} at <i>purge</i>&nbsp;=&nbsp;<i>h</i>, and picks 0/20. The BQR grid is flat; the null p95 is {{NULL_NAIVE}} vs {{NULL_PURGED}}.</p></div>
+      <div class="finding"><p><span class="h">The geometry is the lever.</span> Row/day shuffling leaks 0.22&nbsp;IC at zero signal; in the signal case it picks a bottom-quartile model 30/30. A contiguous blocked split leaks {{SENS_LEAKY_00}} at <i>purge</i>&nbsp;=&nbsp;0 and {{SENS_LEAKY_HH}} at <i>purge</i>&nbsp;=&nbsp;<i>h</i>, and picks 0/20. The BQR grid is flat; the null p95 is {{NULL_NAIVE}} vs {{NULL_PURGED}}.</p></div>
     </div>
   </section>
 
@@ -246,7 +246,7 @@
       <p class="kicker">Open research artifact</p>
       <p><b>Separable and auditable.</b> The generator, splitter suite, null-calibration
       harness, and ETF panel can be reused independently. Pre-registration, frozen config,
-      and 29 tests make the synthetic benchmark rebuildable; the real panel is pinned by
+      and 29 tests make the synthetic stress test rebuildable; the real panel is pinned by
       SHA256.</p>
     </div>
     <div class="links">

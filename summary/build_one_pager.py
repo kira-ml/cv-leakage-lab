@@ -98,10 +98,9 @@ def main() -> None:
             for p in ("walk_forward", "purged_kfold", "cpcv")
         ]
         real_scope = (
-            f"Real ranks: h5 naive 8/8, honest 1/8; h20 naive 5/8, "
-            f"WF/purged 3/8, CPCV 7/8 (bottom quartile). "
-            "The real ranking is not the synthetic one. "
-            "One survivor-selected path, not a population estimate."
+            f"Real point ranks: h5 naive 8/8 (P bottom 0.76), honest 1/8 "
+            f"(P top 0.37); h20 naive 5/8, WF/purged 3/8, CPCV 7/8 (bottom quartile). "
+            "Real ranking differs. One survivor-selected path."
         )
     elif real and "h20" in real:
         r = real["h20"]

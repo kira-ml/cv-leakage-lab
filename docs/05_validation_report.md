@@ -24,14 +24,14 @@ repository is private.
 | 10 | Contiguous blocked split leaks 0.005 at `purge = 0`, 0.001 at `purge = h`; no BQR | sensitivity `(0,0)` +0.0048, `(20,20)` +0.0009; BQR 0/20 | Observed, synthetic | PASS |
 | 11 | BQR grid flat; null floor 0.233 vs 0.016 | sensitivity 0/20 every cell; null p95 0.233 vs 0.016 | Observed, synthetic | PASS |
 | 12 | 60 truth seeds and 30 selection seeds, shared across four regimes | seed files: 30/60 per regime; same seed ranges | Design fact | PASS |
-| 13 | Real `h = 5`: naive rank 8/8; honest 1/8 | `real_summary.json`, holdout ranks | Observed, real single sample | PASS |
+| 13 | Real `h = 5`: naive rank 8/8 (P bottom 0.756); honest 1/8 (P top 0.367) | `real_summary.json`, holdout ranks | Observed, real single sample | PASS |
 | 14 | Real `h = 20`: naive 5/8; walk-forward/purged 3/8; CPCV 7/8 (bottom quartile) | same | Observed, real single sample | PASS |
 | 15 | 30 ETFs, 4,006–4,021 days depending on horizon, 10 features, 2022–2024 holdout | `dev_cv.json` meta; panel shape; 30 columns | Data fact | PASS |
 | 16 | 29 tests; frozen config; pre-registered design | `pytest`; `verify_results.py`; pre-registration | Verified | PASS |
-| 17 | BQR is not a finite-truth artifact | truth-bootstrap p05–p95: 100% naive, 0% honest | Observed, synthetic | PASS |
+| 17 | BQR is stable across truth draws | 2,000 truth resamples: 100% naive, 0% honest; selection-path Wilson 88.6–100 / 0–11.4; not a joint CI | Observed, synthetic | PASS |
 | 18 | Zero BQR is a tail result, not a top-half guarantee | h20 bottom-half: WF 3.3%, purged 6.7%, CPCV 10.0%; BQR 0% | Observed, synthetic | PASS |
 | 19 | The real holdout is reused, not pristine | pre-fix and corrected evaluations; correction chosen from code audit | Design fact / disclosed | PASS |
-| 20 | The project is a decision-level benchmark, not a new splitter | standard purging/embargo/CPCV; contribution is BQR + negative sizing + null-scope evidence | Positioning | PASS |
+| 20 | The project is a decision-level stress test, not a new splitter | standard purging/embargo/CPCV; contribution is BQR + negative sizing + null-scope evidence | Positioning | PASS |
 
 The page does **not** claim a market base rate, net-of-cost P&L, a new splitter,
 a universal sizing rule, or that the real model ranking matches the synthetic
@@ -58,18 +58,30 @@ selection.
 - The source hash now covers all 12 experiment modules, including `extras.py`,
   `realdata.py`, `intervals.py`, and `plotting.py`, and normalizes CRLF to LF.
   `.gitattributes` enforces LF; a clean GitHub clone passes the hash check.
-- The “0.22 IC under zero signal and picks the worst model 30/30” sentence was
-  split: the 0.22 is the zero-signal null; the 30/30 is the signal-case BQR.
+- The previous “0.22 IC under zero signal and picks the worst model 30/30”
+  sentence was split: the 0.22 is the zero-signal null; the 30/30 is the
+  signal-case BQR, and the robust claim is bottom-quartile membership, not
+  rank 8.
 - The one-pager now says “GBM capacity” where depth and leaf size vary together.
 - The README offers the exact `requirements-lock.txt` install path before the
   compatible-range install.
 - BQR is now explicitly a **tail metric**; h20 honest bottom-half rates are
   3.3–10.0% even though BQR is 0%.
-- The truth-bootstrap BQR is reported: 100% [100, 100] naive; 0% [0, 0] honest.
+- The contribution is a **controlled stress test**, not a reliability benchmark:
+  the 30/30 is one deliberately planted leak-prone candidate in a designed zoo,
+  not a zoo-wide reliability estimate.
+- The **worst-model** rank-8 claim is downgraded. The bottom two truth ICs are
+  separated by less than one marginal SE; the robust claim is bottom-quartile
+  membership. The point worst-model rate is reported, not used as primary.
+- The **truth-draw stability** check is reported as a stability check, not a
+  joint confidence interval; the selection-path Wilson intervals remain separate.
+- The **h5 null comparison** now uses the real h5 null (0.1249, p95 0.1390), not
+  the synthetic null; the real CV is 0.037 above the mean and 0.023 above p95.
+- The **sizing** claim now says the `h`-sized rule is not identified as
+  necessary, not that sizing is insufficient; the grid shows a level effect at
+  `(20,20)` but BQR is already zero at `(0,0)`.
 - The real holdout is disclosed as reused after the embargo correction, not a
   pristine confirmatory test.
-- The contribution is positioned as a decision-level benchmark, not a new
-  splitter; related work is cited.
 
 ### Positioning: what is established and what this adds
 
@@ -79,8 +91,8 @@ bias are established (López de Prado 2018; Kaufman et al. 2012; Kapoor &
 Narayanan 2023; Bailey & López de Prado 2014; Roberts et al. 2017; Bergmeir et
 al. 2018).
 
-**Added:** a decision-level benchmark with independent truth; BQR plus
-bottom-half/worst-model/selected-bias/regret/τ; a truth-bootstrap check; a
+**Added:** a decision-level stress test with independent truth; BQR plus
+bottom-half/point-worst/selected-bias/regret/τ; a truth-draw stability check; a
 negative sizing result; evidence that null calibration detects absolute
 inflation, not rank reversal; a real h5/h20 check; a reproducible harness.
 

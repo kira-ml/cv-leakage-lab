@@ -131,7 +131,7 @@ def main() -> None:
         "3/8",
         "CPCV 7/8",
         "bottom quartile",
-        "real ranking is not the synthetic one",
+        "Real ranking differs",
         "not a zoo-wide rate",
         "BQR is a tail metric",
     ):

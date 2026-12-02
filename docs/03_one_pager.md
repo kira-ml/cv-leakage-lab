@@ -10,7 +10,7 @@ label is retained).
 
 ## Overlapping Labels, Inverted Rankings
 
-A controlled benchmark of how validation geometry decides which financial ML
+A controlled stress test of how validation geometry decides which financial ML
 model reaches production — measured against independent truth.
 
 **A validation protocol can have modest average bias and still select the worst
@@ -49,7 +49,7 @@ features the reversal disappears.
    falls to 0/30. Whole-day shuffling reproduces the leak (100%); the naive CV
    gap rises +0.09 → +0.23 with GBM capacity while holdout stays ≈ 0.
 3. **The geometry is the lever.** Row/day shuffling leaks 0.22 IC at zero
-   signal; in the signal case it picks the worst model 30/30. A contiguous
+   signal; in the signal case it picks a bottom-quartile model 30/30. A contiguous
    blocked split leaks 0.005 at `purge = 0` and 0.001 at `purge = h`, and picks
    0/20. The BQR grid is flat; the null p95 is 0.233 vs 0.016.
 
@@ -68,11 +68,11 @@ The synthetic DGP is a stress test, not a base rate: its slow nuisance features
 are pure noise and asset-identifying, so the synthetic failure rate is an upper
 bound. The 100% is the leak-prone candidate's selection frequency, not a
 zoo-wide rate. The real ETF holdout is one survivor-selected sample: at
-`h = 5`, naive k-fold selected the worst model on point rank (8/8; −0.003 IC)
-and all honest protocols the best (1/8; +0.026 IC); at `h = 20`, naive ranks
-5/8, walk-forward/purged 3/8, CPCV 7/8 (bottom quartile). The real ranking is
-not the synthetic ranking. One survivor-selected path, not a population
-estimate. IC is not net-of-cost P&amp;L; BQR is a tail metric; adjacent models
+`h = 5`, naive k-fold selected a bottom-quartile model on point rank (8/8;
+−0.003 IC; P(bottom) = 0.756) and all honest protocols the best (1/8; +0.026
+IC; P(top) = 0.367); at `h = 20`, naive ranks 5/8, walk-forward/purged 3/8,
+CPCV 7/8 (bottom quartile). The real ranking is not the synthetic ranking. One
+survivor-selected path, not a population estimate. IC is not net-of-cost P&amp;L; BQR is a tail metric; adjacent models
 are not always cleanly separated; the exact sizing rule is not identified.
 
 **Why it matters.** For decision reliability and model-risk review, not just

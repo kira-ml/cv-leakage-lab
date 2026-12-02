@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "If you use this benchmark or its results, please cite the technical note and the repository."
+message: "If you use this stress test or its results, please cite the technical note and the repository."
 title: "Decision Reliability for Financial ML: Overlapping Labels, Inverted Rankings"
 abstract: >-
-  A controlled benchmark of validation-protocol reliability for financial model
+  A controlled stress test of validation-protocol reliability for financial model
   selection. It measures bottom-quartile, bottom-half, and worst-model selection
   rates, rank agreement, selected-model bias, and regret under naive k-fold,
   walk-forward, purged k-fold, and CPCV, with an independent synthetic truth

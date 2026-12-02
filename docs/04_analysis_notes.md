@@ -145,11 +145,12 @@ The publication was postponed for a decision-reliability review. The following
 changes are positioning and disclosure, not new experiment results.
 
 - **Specialization framing.** The project is now explicitly a decision-level
-  benchmark of validation-protocol reliability, not a new splitter. The
+  stress test of validation-protocol reliability, not a new splitter. The
   technical note, README, and one-pager state that overlapping-label leakage and
   purging/embargo/CPCV are established.
-- **Truth uncertainty.** The truth-bootstrap BQR is reported: 100% [100, 100]
-  for naive k-fold and 0% [0, 0] for each honest protocol at both horizons.
+- **Truth uncertainty.** The truth-draw stability check is reported: 100% naive
+  and 0% honest across 2,000 truth resamples, with selection-path Wilson
+  intervals 88.6–100% and 0–11.4%. This is not a joint confidence interval.
 - **Threshold sensitivity.** BQR is a tail metric. At h20 the honest protocols'
   bottom-half selection rates are 3.3% (walk-forward), 6.7% (purged k-fold), and
   10.0% (CPCV), even though their BQR is 0%.

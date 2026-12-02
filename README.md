@@ -1,6 +1,6 @@
 # cv-leakage-lab — Decision Reliability for Financial ML
 
-### Overlapping labels, inverted rankings: a controlled benchmark of validation-protocol reliability
+### Overlapping labels, inverted rankings: a controlled stress test of validation-protocol reliability
 
 [![tests](https://github.com/kira-ml/cv-leakage-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/kira-ml/cv-leakage-lab/actions/workflows/tests.yml)
 
@@ -25,8 +25,8 @@ instrument**. A protocol can have modest average bias and still select a model
 that is genuinely bottom-quartile; that is the failure this project measures.
 
 The primary decision metric is the **bottom-quartile selection rate (BQR)**,
-paired with bottom-half and worst-model rates, selected-model bias, mean bias,
-regret, Kendall tau, and a truth-bootstrap interval. The full framing and the
+paired with bottom-half and point worst-model rates, selected-model bias, mean bias,
+regret, Kendall tau, and a truth-draw stability check. The full framing and the
 model-risk checklist are in `docs/06_decision_reliability.md`.
 
 **What is established.** Overlapping labels create dependence; shuffled CV
@@ -34,17 +34,18 @@ leaks; purging, embargo, and CPCV are standard responses (López de Prado 2018;
 Kaufman et al. 2012; Kapoor & Narayanan 2023). This project does not claim a new
 splitter or a new leakage mechanism.
 
-**What this project adds.** A controlled, independent-truth benchmark of the
+**What this project adds.** A controlled, independent-truth stress test of the
 selection decision; a separation of mean bias from selected-model bias; a
 negative sizing result (once blocks are contiguous, BQR is flat and the
-`h`-sized purge/embargo rule is not identified); evidence that zero-signal null
-calibration detects absolute inflation, not rank reversal; a real single-sample
-h5/h20 check; and a reproducible harness with 29 tests and clean-clone CI.
+`h`-sized purge/embargo rule is not identified as necessary); evidence that
+zero-signal null calibration detects absolute inflation, not rank reversal; a
+real single-sample h5/h20 check; and a reproducible harness with 29 tests and
+clean-clone CI.
 
 Readers who already accept that shuffled CV leaks should focus on the
 decision-level size of the failure, the BQR-versus-bottom-half distinction, and
-the negative sizing result. The project is a benchmark and diagnostic, not a
-new splitter.
+the negative sizing result. The project is a stress test and diagnostic harness,
+not a new splitter or a reliability benchmark.
 
 ## What this measures
 
@@ -59,7 +60,7 @@ probability that the protocol's selected model falls in the true bottom
 quartile of the candidate ranking. The truth is estimated from 60 independent
 draws of the synthetic generator per regime, disjoint from the 30 paths used
 for model selection; the same 60 truth seeds and 30 selection seeds are reused
-across the four regimes. Secondary metrics are bottom-half and worst-model
+across the four regimes. Secondary metrics are bottom-half and point worst-model
 selection rates, selected-model bias, mean bias, Kendall tau, and regret in IC
 units.
 
@@ -101,12 +102,12 @@ estimate; the technical note reports the full caveat.
 
 | Claim | Evidence | Tier |
 |---|---|---|
-| Naive k-fold can select a truly bottom-quartile model when nuisance features are persistent | 30/30 paths in `h20_high` and `h5_high`; 0/30 in the fast-nuisance controls; removing the leak-prone candidate still selects the second-worst model 30/30 | Observed, synthetic |
+| Naive k-fold can select a bottom-quartile model when nuisance features are persistent | 30/30 paths in `h20_high` and `h5_high`; 0/30 in the fast-nuisance controls; removing the leak-prone candidate still selects the second-worst model 30/30 | Observed, synthetic |
 | Optimism and rank reversal are distinct failures | Naive selected-model bias +0.218 IC and τ −0.50 at `h20_high`; honest protocols +0.004–0.006 IC and τ +0.64–0.65 | Observed, synthetic |
 | The channel is temporal label overlap × persistence × capacity | Whole-day ablation 30/30; fast control 0/30; naive CV gap +0.088 → +0.229 as GBM capacity rises (depth and leaf size vary together) | Observed / derived, synthetic |
 | The naive CV score is entirely leakage on the stress path | Zero-signal null mean 0.220 (p95 0.233) vs 0.218 in the synthetic signal case, for the same leak-prone model | Observed, synthetic |
 | BQR is a tail metric, not a top-half guarantee | h20 bottom-half selection: WF 3.3%, purged 6.7%, CPCV 10.0%; all have BQR 0% | Observed, synthetic |
-| The BQR result is not a finite-truth artifact | Truth-bootstrap p05–p95: naive 100% [100,100]; honest 0% [0,0] | Observed, synthetic |
+| The BQR result is stable across truth draws | 2,000 truth resamples: naive 100% [100,100]; honest 0% [0,0]; selection-path Wilson intervals 88.6–100 / 0–11.4; this is not a joint confidence interval | Observed, synthetic |
 | Purge/embargo sizing | 16-cell grid: BQR 0 everywhere; leaky-model optimism 0.0048 → 0.0009 at `(20,20)`, paired +0.0039 [0.0020, 0.0057]; selected bias flat; curve not monotone; decision rule not supported | Observed, synthetic |
 | Real ETF external check | `h=5`: naive rank 8/8, all honest 1/8; `h=20`: naive 5/8, walk-forward/purged 3/8, CPCV 7/8 (bottom quartile); label-shuffle null 0.125/0.264 | Observed, real single sample; h5 supports, h20 mixed |
 
@@ -205,7 +206,7 @@ same command resumes from the checkpoint. `--reuse-dev` reuses a completed
   reproducibility scope.
 - `docs/06_decision_reliability.md` — research framing, decision metrics,
   model-risk checklist, and boundaries.
-- `notebook/protocol_benchmark.ipynb` — executable benchmark exhibit.
+- `notebook/protocol_benchmark.ipynb` - executable stress-test exhibit.
 - `summary/one_pager.pdf` / `.png` / `.html` — designed 8.5 × 13 in portrait
   one-pager (requested as US Legal / Long Bond; 8.5 × 13 in is Long Bond/Folio),
   one page (text fallback: `docs/03_one_pager.md`).
@@ -217,7 +218,7 @@ same command resumes from the checkpoint. `--reuse-dev` reuses a completed
 - `configs/main.json` — frozen design and source hashes.
 - `results/` — committed seed outputs, aggregates, tables, and figures; layout in
   `results/README.md`.
-- `notebook/` — executed benchmark exhibit.
+- `notebook/` - executed stress-test exhibit.
 - `summary/` — designed one-pager (PDF/PNG/HTML), chart source, and build script.
 - `docs/` — pre-registration, methods, technical note, analysis notes.
 
@@ -227,7 +228,7 @@ Overlapping-label leakage and purging/embargo/CPCV are established (López de
 Prado 2018; Kaufman et al. 2012; Kapoor & Narayanan 2023). Blocked and
 time-series CV are established (Roberts et al. 2017; Bergmeir et al. 2018).
 Selection bias under multiple trials is established (Bailey & López de Prado
-2014). This project's contribution is the decision-level benchmark and the
+2014). This project's contribution is the decision-level stress test and the
 negative sizing result, not a new splitter. Full citations are in
 `docs/02_technical_note.md` §1.1 and `docs/06_decision_reliability.md`.
 

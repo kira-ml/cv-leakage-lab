@@ -1,6 +1,6 @@
 # Decision Reliability for Financial ML
 
-### Overlapping labels, inverted rankings: a controlled benchmark of validation-protocol reliability
+### Overlapping labels, inverted rankings: a controlled stress test of validation-protocol reliability
 
 **Working paper · mini project · 2026-12-01**
 **Ken Ira Lacson Talingting**
@@ -26,10 +26,11 @@ model (**0%**; 0–11.4%). The
 effect disappears when the nuisance features are fast, is reproduced by
 shuffling whole days without purging, and increases monotonically with model
 capacity. A 30-ETF external check is reported with a block-bootstrapped
-holdout. The result is a decision-level benchmark: contiguous test blocks are
+holdout. The result is a decision-level stress test: contiguous test blocks are
 the first-order control; once blocks are contiguous, the purge/embargo grid is
-flat and the exact `h`-sized sizing rule is not identified. It is not a
-universal failure rate, a new splitter, or a P&L estimate.
+flat and the exact `h`-sized sizing rule is not identified as necessary. It is
+not a universal failure rate, a new splitter, a reliability benchmark, or a P&L
+estimate.
 
 ---
 
@@ -80,10 +81,10 @@ purging, embargo, and CPCV are the standard responses (López de Prado 2018;
 Kaufman et al. 2012; Kapoor & Narayanan 2023). This note does **not** propose a
 new splitter or a new leakage mechanism.
 
-It contributes a decision-level benchmark:
+It contributes a decision-level stress test and diagnostic:
 
 1. **BQR** as the selection estimand, with Wilson intervals and a
-   truth-bootstrap check.
+   truth-draw stability check.
 2. A controlled design with independent truth, so score optimism and selection
    error are measured separately.
 3. A **negative sizing result**: once blocks are contiguous, BQR is flat and
@@ -331,9 +332,11 @@ top of the truth ranking is closer and the protocols occasionally select rank
 5–6. They never select rank 7–8. The fast-nuisance control is 0/30 for every
 protocol; the naive rank agreement rises to +0.71.
 
-The truth-bootstrap BQR (2,000 draws over the 60 truth paths) is **100%
-[100, 100]** for naive and **0% [0, 0]** for each honest protocol. The result is
-not an artifact of finite truth draws.
+The truth-draw stability check (2,000 resamples of the 60 truth paths, with the
+selection paths fixed) gives BQR **100%** for naive and **0%** for each honest
+protocol in every draw. This is a stability check on the truth ranking, not a
+joint confidence interval; the selection-path Wilson intervals remain
+88.6–100% and 0–11.4%.
 
 BQR is a **tail metric**. At `h = 20` the honest protocols' bottom-half
 selection rates are 3.3% (walk-forward), 6.7% (purged k-fold), and 10.0%
@@ -343,10 +346,15 @@ the selected-rank histogram and rank stability alongside BQR. At 30 paths these
 rates are imprecise; `results/summary/tables/main.md` reports the Wilson
 intervals (roughly 1–26% for the non-zero bottom-half rates).
 
+The worst-model rate is a **point-rank** metric. The bottom two truth ICs are
+separated by less than one marginal standard error, so the robust claim is
+bottom-quartile membership, not rank 8. The report keeps the point rate but does
+not use it as the primary evidence.
+
 The truth ranking at `h = 20` is: `ridge_fast_a1` 0.0317 (rank 1), the three
 all-feature ridges 0.0253–0.0254 (ranks 2–4), `gbm_shallow_all` 0.0140,
 `gbm_deep_all` 0.0094, `ridge_slow_a1e4` 0.0021, `gbm_deep_slow` 0.0002. The
-top-three spread (0.0001) is far inside the truth standard error (0.0014):
+ranks 2–4 spread (0.0001) is far inside the truth standard error (0.0014):
 ranks 2–4 are not identified. The bottom quartile (ranks 7–8) is separated from
 the rest and is the object of the BQR. This tie is why rank agreement is not 1.0
 even for the honest protocols; it is not evidence of a failed protocol.
@@ -394,7 +402,7 @@ pre-registered BQR decision rule is **not supported**: the `(0, 0)` baseline is
 already zero, so there is no failure to reduce.
 
 This is a substantive result, not a null one. In the signal case the row-wise
-shuffle (naive k-fold) leaks 0.218 IC and selects the worst model 30/30; the
+shuffle (naive k-fold) leaks 0.218 IC and selects a bottom-quartile model 30/30; the
 whole-day shuffle does the same; the contiguous blocked split leaks 0.005 IC at
 `purge = 0` and selects no bottom-quartile model even there. With 20 seeds per
 cell, the Wilson upper bound for a 0/20 cell is about 16%; "picks none" is a
@@ -421,11 +429,12 @@ percentiles of 0.016, 0.017, and 0.022. The naive CV score in the h20 signal
 case is 0.218 — at the null mean. The leaky model's apparent skill under the
 naive split is **entirely leakage**.
 
-At `h = 5` the naive null floor is **0.131** (p95 0.139); the honest floors are
-about 0.006. The h5 naive real-signal development CV is 0.162, above the floor
-by 0.031, but the h5 holdout is −0.003; the increment is not realised. The h5
-case is noisier, but the naive floor is still an order of magnitude above the
-honest one.
+At `h = 5` the **synthetic** null floor is **0.131** (p95 0.139); the honest
+floors are about 0.006. The **real** h5 label-shuffle null is **0.1249** (p95
+0.1390). The h5 naive real-signal development CV is 0.162: 0.037 above the real
+null mean and 0.023 above its p95. The h5 holdout is -0.003, so the increment is
+not realised. The h5 case is noisier, but the synthetic naive floor is still an
+order of magnitude above the honest one.
 
 This is the practical detection rule for **absolute** inflation: a CV score
 that is not above the protocol's zero-signal floor is not evidence of
@@ -473,7 +482,7 @@ null of **0.1249** (p95 0.1390); all three honest protocols select
 holdout, the naive selection scores **−0.0030** (rank 8 of 8; P = 0.756),
 while all honest protocols select `ridge_slow_a1e4` at **+0.0263** (rank 1 of
 8; P(bottom quartile) = 0.069; P(top) = 0.367). The `h = 5` path **replicates
-the rank reversal on point ranks**: the shuffle picks the worst model, the
+the rank reversal on point ranks**: the shuffle picks a bottom-quartile model, the
 honest splits pick the best. The holdout top model is stable only 37% of the
 time.
 
@@ -491,11 +500,11 @@ truth, carries the quantitative ranking result.
 
 ### 3.8 What the evidence supports
 
-The controlled benchmark establishes four things.
+The controlled stress test establishes four things.
 
 **Rank reversal is real and large when observations are shuffled across time.**
 At `h = 20` with persistent nuisance characteristics, naive row k-fold selected
-a truly bottom-quartile model on 30/30 paths, with a CV ranking *anti-correlated*
+a bottom-quartile model against independent truth on 30/30 paths, with a CV ranking *anti-correlated*
 with the truth (τ = −0.50) and selected-model bias of +0.218 IC (mean +0.063).
 The whole-day shuffle is indistinguishable; the fast-nuisance control is at zero.
 
@@ -507,7 +516,7 @@ signal case (0.218). The leaky model's apparent skill is entirely leakage.
 
 **The first-order control is fold geometry.** A contiguous blocked split
 selects no bottom-quartile model even at `purge = 0`; row and day shuffling
-select the worst model on every path. Purging the label window and embargoing
+select a bottom-quartile model on every path. Purging the label window and embargoing
 the boundary reduce the residual level bias (0.0048 → 0.0009 at `purge = h`)
 but do not change the decision once the geometry is fixed. The pre-registered
 BQR sizing rule is therefore not supported; the report treats geometry as the
@@ -631,7 +640,7 @@ The evidence supports a **geometry-first** protocol design, with purge and
 embargo as second-order guards, not as an identified sizing rule:
 
 1. **Hold out contiguous blocks; never shuffle rows or days.** In this design
-   the row-wise shuffle selected the worst model on 30/30 paths, and the
+   the row-wise shuffle selected a bottom-quartile model on 30/30 paths, and the
    whole-day shuffle did the same. A contiguous blocked split did not select a
    bottom-quartile model even at `purge = 0`. Fold geometry is the first-order
    control.
@@ -647,7 +656,7 @@ embargo as second-order guards, not as an identified sizing rule:
    preserves the feature and overlap structure but removes the signal. It does
    not detect rank reversal; pair it with the BQR and rank-stability checks.
 5. **Report decision-tail metrics, not just the winner.** BQR, bottom-half and
-   worst-model rates, Kendall tau, and the selected model's rank interval are
+   point worst-model rates, Kendall tau, and the selected model's rank interval are
    more decision-relevant than a single CV score. BQR is a tail metric and does
    not certify every selection.
 6. **Keep a chronological holdout, but count its uses.** Purged k-fold and CPCV

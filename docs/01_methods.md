@@ -118,10 +118,11 @@ With `M = 8` candidates, the bottom quartile is ranks 7 and 8
 BQR_p = P( rank_theta( m_hat_p ) > M - floor(M/4) ).
 ```
 
-The worst-model rate (`rank = M`) is reported alongside because it does not
-depend on the quartile width. A protocol that picks the second-best model is
-not counted as a decision failure; a protocol that picks a bottom-quartile
-model is.
+The worst-model rate (`rank = M`) is reported alongside as a point-rank
+diagnostic. It does not depend on the quartile width, but the bottom two truth
+ICs may be statistically close; the primary evidence is bottom-quartile
+membership, not rank 8. A protocol that picks the second-best model is not
+counted as a decision failure; a protocol that picks a bottom-quartile model is.
 
 ## 9. What the synthetic experiment can and cannot identify
 

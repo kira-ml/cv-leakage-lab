@@ -32,12 +32,12 @@ ranking-correlation question. It is paired with:
 |---|---|
 | BQR | How often does the protocol select a genuinely bad model? |
 | Bottom-half rate | How often does it select a below-median model? |
-| Worst-model rate | How often does it select the single worst model? |
+| Worst-model rate (point) | How often does it select the single worst model? The bottom two are close, so this is a point-rank metric. |
 | Selected-model bias | How optimistic is the score of the model actually chosen? |
 | Mean bias | Is the protocol biased on average across the zoo? |
 | Regret | What IC is lost relative to the true best model? |
 | Kendall tau | Does the protocol preserve the ordering? |
-| Truth-bootstrap BQR | Is the tail result an artifact of finite truth draws? |
+| Truth-draw stability | Is the tail result stable across truth resamples? This is not a joint confidence interval. |
 
 No single metric is sufficient. BQR can be zero while an honest protocol still
 selects rank 5–6 in a minority of paths; mean bias can be modest while the
@@ -53,15 +53,17 @@ project's claims.
 
 **Added by this project.**
 
-1. A controlled, independent-truth benchmark that measures the **selection
-   decision**, not just score inflation.
+1. A controlled, independent-truth **stress test** that measures the selection
+   decision, not just score inflation.
 2. A quantitative separation of **mean bias** from **selected-model bias**, with
-   BQR, bottom-half, worst-model, regret, and truth-bootstrap intervals reported
-   together.
+   BQR, bottom-half, point worst-model, regret, and truth-draw stability
+   reported together.
 3. A **negative sizing result**: once blocks are contiguous, BQR is flat at zero
-   and the `h`-sized purge/embargo rule is not identified. The standard
-   geometry-first prescription is sufficient in this design; the common sizing
-   prescription is not.
+   and the `h`-sized purge/embargo rule is not identified as necessary. The grid
+   does show the leaky model's optimism falling at `(20, 20)`, but that is a
+   level effect; BQR cannot distinguish sizing cells because the baseline is
+   already zero. Contiguous geometry removes the decision failure in this
+   design; the common sizing prescription is not established as necessary.
 4. Evidence that **zero-signal null calibration detects absolute inflation, not
    rank reversal**. The leaky h20 score (0.218) is at the null mean and below the
    null p95 (0.233), yet the model is selected 30/30.
@@ -72,7 +74,7 @@ project's claims.
 
 ## 4. Evidence in one table
 
-| Regime | Protocol | BQR | Bottom-half | Worst | Selected bias | Tau |
+| Regime | Protocol | BQR | Bottom-half | Worst (point) | Selected bias | Tau |
 |---|---|---:|---:|---:|---:|---:|
 | h20 persistent | Naive k-fold | 100% | 100% | 100% | +0.218 | −0.50 |
 | h20 persistent | Walk-forward | 0% | 3.3% | 0% | +0.005 | +0.64 |
@@ -83,20 +85,21 @@ project's claims.
 
 The h20 honest protocols never select the bottom quartile, but their bottom-half
 rates are not zero. BQR is a tail guarantee, not a guarantee that every
-selection is top-half. The truth-bootstrap BQR is 100% [100, 100] for naive
-k-fold and 0% [0, 0] for each honest protocol at both horizons; the tail result
-is not a finite-truth artifact.
+selection is top-half. At 30 paths these rates are imprecise; the Wilson
+intervals are in `results/summary/tables/main.md`. The truth-draw stability
+check is 100% for naive k-fold and 0% for each honest protocol at both horizons;
+it is a stability check, not a joint confidence interval.
 
 ## 5. Model-risk use
 
-A validation review can use the benchmark as a template:
+A validation review can use the stress test as a template:
 
 1. **State the decision and the unacceptable tail.** "Bottom quartile" is a
    policy choice; make it explicit and test adjacent thresholds.
 2. **Use independent truth.** A protocol cannot be judged against its own
    holdout if that holdout is reused or selected.
-3. **Report the decision metrics together.** BQR, bottom-half, worst-model,
-   selected bias, regret, and rank stability.
+3. **Report the decision metrics together.** BQR, bottom-half, point
+   worst-model, selected bias, regret, and rank stability.
 4. **Bootstrap the truth as well as the selection paths.** A 100% BQR from a
    finite truth sample needs a truth-uncertainty check.
 5. **Calibrate on a zero-signal null, but do not treat it as a rank-reversal
@@ -144,8 +147,8 @@ A validation review can use the benchmark as a template:
   survivor-selected path.
 - A DGP in which the leak-prone candidate is not bottom-quartile, which would
   make the 100% BQR a zoo artifact rather than a mechanism result.
-- A protocol with zero BQR but materially high bottom-half or worst-model rates,
-  which would show that BQR alone is insufficient.
+- A protocol with zero BQR but materially high bottom-half or point worst-model
+  rates, which would show that BQR alone is insufficient.
 - A monotone sizing curve with an identified `h`, which would reverse the
   negative sizing result.
 - A model zoo in which the naive selection is not concentrated in one candidate,
